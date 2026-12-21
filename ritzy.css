@@ -1,0 +1,412 @@
+/* Ritzy chat widget — Ritz Digital
+   Colours match the site: blue 700/600, sky 400, slate 950. */
+
+.ritzy-root,
+.ritzy-root * {
+    box-sizing: border-box;
+}
+
+.ritzy-root {
+    position: fixed;
+    right: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    z-index: 45;
+    font-family: inherit;
+    color: #0f172a;
+}
+
+.ritzy-root [hidden] {
+    display: none !important;
+}
+
+/* Launcher button */
+.ritzy-launcher {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    border: 0;
+    border-radius: 9999px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #38bdf8 100%);
+    box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.9),
+        0 10px 30px -6px rgba(29, 78, 216, 0.55),
+        0 0 28px 4px rgba(56, 189, 248, 0.35);
+    transition: transform 0.2s ease;
+}
+
+.ritzy-launcher:hover {
+    transform: translateY(-2px) scale(1.04);
+}
+
+.ritzy-launcher:focus-visible,
+.ritzy-send:focus-visible,
+.ritzy-close:focus-visible,
+.ritzy-chip:focus-visible,
+.ritzy-input:focus-visible,
+.ritzy-teaser-text:focus-visible,
+.ritzy-teaser-close:focus-visible {
+    outline: 3px solid #0f172a;
+    outline-offset: 2px;
+}
+
+.ritzy-launcher svg {
+    width: 28px;
+    height: 28px;
+}
+
+.ritzy-launcher .ritzy-icon-close {
+    display: none;
+}
+
+.ritzy-root.is-open .ritzy-launcher .ritzy-icon-chat {
+    display: none;
+}
+
+.ritzy-root.is-open .ritzy-launcher .ritzy-icon-close {
+    display: block;
+}
+
+/* A short pulse that plays three times, then stops */
+.ritzy-launcher::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid #38bdf8;
+    pointer-events: none;
+    animation: ritzy-ring 2.2s ease-out 3;
+}
+
+.ritzy-root.is-open .ritzy-launcher::after {
+    animation: none;
+    opacity: 0;
+}
+
+@keyframes ritzy-ring {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* Teaser bubble above the launcher */
+.ritzy-teaser {
+    position: absolute;
+    right: 0;
+    bottom: 74px;
+    display: flex;
+    align-items: flex-start;
+    width: max-content;
+    max-width: 240px;
+    background: #fff;
+    border: 1px solid #dbeafe;
+    border-radius: 18px 18px 6px 18px;
+    box-shadow: 0 14px 34px -12px rgba(30, 58, 138, 0.35);
+}
+
+.ritzy-teaser-text {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: #0f172a;
+    padding: 12px 6px 12px 14px;
+    border-radius: 18px;
+}
+
+.ritzy-teaser-close {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    font-size: 18px;
+    line-height: 1;
+    color: #64748b;
+    padding: 8px 10px 8px 4px;
+    border-radius: 12px;
+}
+
+.ritzy-teaser-close:hover {
+    color: #0f172a;
+}
+
+/* Chat window */
+.ritzy-window {
+    position: absolute;
+    right: 0;
+    bottom: 76px;
+    width: min(380px, calc(100vw - 32px));
+    height: min(580px, calc(100vh - 120px));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border: 1.5px solid rgba(96, 165, 250, 0.65);
+    border-radius: 24px;
+    box-shadow:
+        0 0 0 1px rgba(59, 130, 246, 0.2),
+        0 0 36px 4px rgba(37, 99, 235, 0.22),
+        0 28px 60px -16px rgba(15, 23, 42, 0.45);
+    animation: ritzy-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ritzy-in {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ritzy-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    color: #fff;
+    background: linear-gradient(135deg, #0f172a 0%, #172554 55%, #1e3a8a 100%);
+}
+
+.ritzy-avatar {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: #1d4ed8;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.ritzy-title {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.ritzy-name {
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.ritzy-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #bfdbfe;
+}
+
+.ritzy-status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: #4ade80;
+}
+
+.ritzy-close {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 9999px;
+    cursor: pointer;
+    font-size: 22px;
+    line-height: 1;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.ritzy-close:hover {
+    background: rgba(255, 255, 255, 0.26);
+}
+
+/* Messages */
+.ritzy-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+    overscroll-behavior: contain;
+}
+
+.ritzy-msg {
+    max-width: 86%;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    border-radius: 18px;
+    overflow-wrap: anywhere;
+}
+
+.ritzy-msg-bot {
+    align-self: flex-start;
+    background: #fff;
+    border: 1px solid #dbeafe;
+    border-bottom-left-radius: 6px;
+    color: #0f172a;
+}
+
+.ritzy-msg-user {
+    align-self: flex-end;
+    background: #2563eb;
+    color: #fff;
+    border-bottom-right-radius: 6px;
+}
+
+.ritzy-msg-error {
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.ritzy-msg a {
+    color: #1d4ed8;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.ritzy-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.ritzy-chip {
+    border: 1px solid #bfdbfe;
+    background: #fff;
+    color: #1d4ed8;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ritzy-chip:hover {
+    background: #eff6ff;
+    border-color: #60a5fa;
+}
+
+/* Typing indicator */
+.ritzy-typing {
+    align-self: flex-start;
+    display: flex;
+    gap: 5px;
+    padding: 13px 16px;
+    background: #fff;
+    border: 1px solid #dbeafe;
+    border-radius: 18px;
+    border-bottom-left-radius: 6px;
+}
+
+.ritzy-typing span {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: #60a5fa;
+    animation: ritzy-dot 1.1s ease-in-out infinite;
+}
+
+.ritzy-typing span:nth-child(2) { animation-delay: 0.15s; }
+.ritzy-typing span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes ritzy-dot {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+    40% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Input row */
+.ritzy-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px 12px 6px;
+    background: #fff;
+    border-top: 1px solid #e2e8f0;
+}
+
+.ritzy-input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    font-size: 16px; /* 16px stops iPhones zooming in on focus */
+    color: #0f172a;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 9999px;
+}
+
+.ritzy-input:focus {
+    border-color: #3b82f6;
+}
+
+.ritzy-send {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 9999px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: #2563eb;
+}
+
+.ritzy-send:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.ritzy-send:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.ritzy-send svg {
+    width: 18px;
+    height: 18px;
+}
+
+.ritzy-note {
+    margin: 0;
+    padding: 0 14px 10px;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #64748b;
+    background: #fff;
+}
+
+@media (max-width: 480px) {
+    .ritzy-root {
+        right: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ritzy-launcher::after,
+    .ritzy-window,
+    .ritzy-typing span {
+        animation: none;
+    }
+    .ritzy-launcher,
+    .ritzy-chip {
+        transition: none;
+    }
+}

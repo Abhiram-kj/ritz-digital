@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Packaging Portfolio | Ritz Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        .packaging-works .swiper-slide {
+            transition: transform 0.35s ease, opacity 0.35s ease;
+            transform: scale(0.92);
+            opacity: 0.7;
+        }
+
+        .packaging-works .swiper-slide-active {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .packaging-works .swiper-slide img {
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+    <!-- Back Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center text-sm font-semibold text-blue-600 hover:text-blue-800 transition">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Home
+            </a>
+            <span class="text-sm sm:text-lg font-bold text-gray-900"></span>
+        </div>
+    </nav>
+
+    <!-- Swiper Slider Gallery Section -->
+    <section class="packaging-works py-16 px-4 max-w-5xl mx-auto">
+        <div class="mb-10 text-center">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Packaging And Branding</h1>
+            <p class="text-gray-600 mt-2"></p>
+        </div>
+
+        <div class="swiper packSwiper pb-12">
+            <div class="swiper-wrapper">
+
+                <!-- Slide 1: Brand 1 -->
+                <div class="swiper-slide">
+                    <div
+                        class="rounded-2xl overflow-hidden bg-white shadow-xl border border-gray-100 cursor-pointer group"
+                        onclick="openFullImage('brand1.jpeg')"
+                    >
+                        <img src="brand1.jpeg" alt="Brand Packaging 1" class="w-full h-[450px] object-cover group-hover:scale-105 transition duration-300">
+                        <div class="p-6 text-center">
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Click to Zoom</span>
+                            <h3 class="text-xl font-bold text-gray-900 mt-1">Brand Design 01</h3>
+                            <p class="text-sm text-gray-500">Packaging & Label</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Brand 2 -->
+                <div class="swiper-slide">
+                    <div
+                        class="rounded-2xl overflow-hidden bg-white shadow-xl border border-gray-100 cursor-pointer group"
+                        onclick="openFullImage('brand2.jpeg')"
+                    >
+                        <img src="brand2.jpeg" alt="Brand Packaging 2" class="w-full h-[450px] object-cover group-hover:scale-105 transition duration-300">
+                        <div class="p-6 text-center">
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Click to Zoom</span>
+                            <h3 class="text-xl font-bold text-gray-900 mt-1">Brand Design 02</h3>
+                            <p class="text-sm text-gray-500">Packaging & Label</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Brand 3 -->
+                <div class="swiper-slide">
+                    <div
+                        class="rounded-2xl overflow-hidden bg-white shadow-xl border border-gray-100 cursor-pointer group"
+                        onclick="openFullImage('brand3.jpeg')"
+                    >
+                        <img src="brand3.jpeg" alt="Brand Packaging 3" class="w-full h-[450px] object-cover group-hover:scale-105 transition duration-300">
+                        <div class="p-6 text-center">
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Click to Zoom</span>
+                            <h3 class="text-xl font-bold text-gray-900 mt-1">Brand Design 03</h3>
+                            <p class="text-sm text-gray-500">Packaging & Label</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4: Brand 4 -->
+                <div class="swiper-slide">
+                    <div
+                        class="rounded-2xl overflow-hidden bg-white shadow-xl border border-gray-100 cursor-pointer group"
+                        onclick="openFullImage('brand4.jpeg')"
+                    >
+                        <img src="brand4.jpeg" alt="Brand Packaging 4" class="w-full h-[450px] object-cover group-hover:scale-105 transition duration-300">
+                        <div class="p-6 text-center">
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Click to Zoom</span>
+                            <h3 class="text-xl font-bold text-gray-900 mt-1">Brand Design 04</h3>
+                            <p class="text-sm text-gray-500">Packaging & Label</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 5: Brand 5 -->
+                <div class="swiper-slide">
+                    <div
+                        class="rounded-2xl overflow-hidden bg-white shadow-xl border border-gray-100 cursor-pointer group"
+                        onclick="openFullImage('brand5.jpeg')"
+                    >
+                        <img src="brand5.jpeg" alt="Brand Packaging 5" class="w-full h-[450px] object-cover group-hover:scale-105 transition duration-300">
+                        <div class="p-6 text-center">
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Click to Zoom</span>
+                            <h3 class="text-xl font-bold text-gray-900 mt-1">Brand Design 05</h3>
+                            <p class="text-sm text-gray-500">Packaging & Label</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Pagination Dots -->
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- Fullscreen Image Lightbox -->
+    <div
+        id="fullImageModal"
+        class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-black/95 p-4"
+        onclick="closeFullImage()"
+    >
+        <button
+            type="button"
+            onclick="closeFullImage()"
+            class="absolute top-5 right-6 text-white text-4xl leading-none"
+            aria-label="Close full image"
+        >&times;</button>
+        <img id="fullImagePreview" src="" alt="Full screen preview" class="max-h-[95vh] max-w-[95vw] object-contain rounded-lg">
+    </div>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        const packSwiper = new Swiper(".packSwiper", {
+            slidesPerView: 1,
+            centeredSlides: true,
+            spaceBetween: 30,
+            grabCursor: true,
+            loop: true,
+            mousewheel: {
+                forceToAxis: true,
+                releaseOnEdges: true,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 1.5,
+                }
+            },
+        });
+
+        function openFullImage(src) {
+            const img = document.getElementById("fullImagePreview");
+            img.src = src;
+            document.getElementById("fullImageModal").classList.remove("hidden");
+        }
+
+        function closeFullImage() {
+            document.getElementById("fullImageModal").classList.add("hidden");
+            document.getElementById("fullImagePreview").src = "";
+        }
+    </script>
+
+</body>
+</html>

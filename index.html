@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ritz Digital | Global SEO & Digital Marketing Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        /* Navbar Hover Pill Box & Contact Dropdown */
+        .nav-pill-link {
+            position: relative;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1.5px solid transparent;
+        }
+
+        .nav-pill-link:hover,
+        .nav-group:hover .nav-pill-link {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            color: #1d4ed8;
+            border-color: rgba(59, 130, 246, 0.45);
+            box-shadow: 0 4px 16px -4px rgba(37, 99, 235, 0.28);
+            transform: translateY(-1px);
+        }
+
+        .nav-contact-dropdown {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px) scale(0.97);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-group:hover .nav-contact-dropdown,
+        .nav-group:focus-within .nav-contact-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Hero Section: Exact Reference Match using first.jpeg only (Flat, No 3D/Glow/Mask) */
+        .hero-reference-section {
+            position: relative;
+            background:
+                radial-gradient(circle at 80% 42%, rgba(56, 189, 248, 0.22) 0%, rgba(59, 130, 246, 0.12) 32%, transparent 62%),
+                linear-gradient(135deg, #f7faff 0%, #eef5ff 52%, #e3efff 100%);
+        }
+
+        .hero-business-underline {
+            position: relative;
+            display: inline-block;
+            color: #1d4ed8;
+        }
+
+        .hero-business-underline::after {
+            content: "";
+            position: absolute;
+            left: -2%;
+            right: -2%;
+            bottom: -6px;
+            height: 6px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #2563eb 0%, #38bdf8 75%, #93c5fd 100%);
+        }
+
+        /* Services Section: Pure Bluish-White Glossy Finish (No Background Image) */
+        .services-glossy-section {
+            position: relative;
+            background:
+                radial-gradient(circle at 0% 0%, rgba(29, 78, 216, 0.34) 0%, rgba(147, 197, 253, 0.22) 26%, transparent 55%),
+                radial-gradient(circle at 100% 100%, rgba(30, 64, 175, 0.36) 0%, rgba(96, 165, 250, 0.2) 28%, transparent 58%),
+                linear-gradient(135deg, #e8f1ff 0%, #f8fbff 46%, #e3efff 100%);
+        }
+
+        /* Services Extraordinary Bluish-White Heading */
+        .services-title-gradient {
+            background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 55%, #2563eb 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .service-card-text-shadow {
+            text-shadow: 0 2px 12px rgba(2, 6, 23, 0.85), 0 1px 3px rgba(2, 6, 23, 0.95);
+        }
+
+        /* Individual Service Card Bluish Glow */
+        .service-glow-card {
+            border: 1.5px solid rgba(96, 165, 250, 0.65);
+            box-shadow:
+                0 0 0 1px rgba(59, 130, 246, 0.28),
+                0 0 26px 3px rgba(37, 99, 235, 0.26),
+                0 20px 40px -14px rgba(29, 78, 216, 0.30);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .service-glow-card:hover {
+            border-color: rgba(59, 130, 246, 0.95);
+            box-shadow:
+                0 0 0 2px rgba(59, 130, 246, 0.45),
+                0 0 40px 8px rgba(37, 99, 235, 0.40),
+                0 26px 52px -12px rgba(29, 78, 216, 0.38);
+        }
+
+        /* Portfolio Gallery: Glossy Blue Gradient Matching Our Clients */
+        .featured-works-glossy {
+            position: relative;
+            color: #111827;
+            background:
+                radial-gradient(circle at 0% 0%, rgba(29, 78, 216, 0.34) 0%, rgba(147, 197, 253, 0.22) 26%, transparent 55%),
+                radial-gradient(circle at 100% 100%, rgba(30, 64, 175, 0.36) 0%, rgba(96, 165, 250, 0.2) 28%, transparent 58%),
+                linear-gradient(135deg, #e8f1ff 0%, #f8fbff 46%, #e3efff 100%);
+        }
+
+        .featured-works-glossy .swiper-slide {
+            transition: transform 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease;
+            transform: scale(0.86);
+            opacity: 0.68;
+        }
+
+        .featured-works-glossy .swiper-slide-active {
+            transform: scale(1.03);
+            opacity: 1;
+            z-index: 10;
+        }
+
+        .featured-works-glossy .swiper-slide-active > a,
+        .featured-works-glossy .swiper-slide-active > button {
+            border-color: rgba(59, 130, 246, 0.85);
+            box-shadow:
+                0 0 0 2px rgba(59, 130, 246, 0.4),
+                0 0 38px 6px rgba(37, 99, 235, 0.34),
+                0 24px 50px -12px rgba(29, 78, 216, 0.32);
+        }
+
+        .featured-works-glossy .swiper-slide img {
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* Editorial Service Drawer-Modal Animation */
+        @keyframes serviceDrawerIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .service-drawer-animate {
+            animation: serviceDrawerIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Our Clients: Glossy Glowing 3D Carousel (Reference Match) */
+        .clients-glossy-section {
+            position: relative;
+            background:
+                radial-gradient(circle at 0% 0%, rgba(29, 78, 216, 0.34) 0%, rgba(147, 197, 253, 0.22) 26%, transparent 55%),
+                radial-gradient(circle at 100% 100%, rgba(30, 64, 175, 0.36) 0%, rgba(96, 165, 250, 0.2) 28%, transparent 58%),
+                linear-gradient(135deg, #e8f1ff 0%, #f8fbff 46%, #e3efff 100%);
+        }
+
+        .clients-dot-grid {
+            background-image: radial-gradient(rgba(37, 99, 235, 0.28) 1.6px, transparent 1.6px);
+            background-size: 16px 16px;
+        }
+
+        .clients-swiper {
+            width: 100%;
+            padding: 36px 0 54px;
+            overflow: visible;
+            touch-action: pan-y;
+        }
+
+        .clients-swiper .swiper-slide {
+            width: 220px;
+            height: 205px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 22px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(235, 244, 255, 0.88));
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 18px 36px -14px rgba(30, 58, 138, 0.22);
+            backdrop-filter: blur(10px);
+            transition: box-shadow 0.4s ease, border-color 0.4s ease, filter 0.4s ease;
+            cursor: pointer;
+        }
+
+        @media (min-width: 640px) {
+            .clients-swiper .swiper-slide {
+                width: 280px;
+                height: 240px;
+            }
+        }
+
+        .clients-swiper .swiper-slide-active {
+            border-color: rgba(59, 130, 246, 0.85);
+            background: linear-gradient(145deg, #ffffff 0%, #f0f7ff 100%);
+            box-shadow:
+                0 0 0 2px rgba(59, 130, 246, 0.45),
+                0 0 38px 6px rgba(37, 99, 235, 0.38),
+                0 24px 50px -12px rgba(29, 78, 216, 0.35);
+            z-index: 20;
+        }
+
+        .clients-swiper .swiper-slide-active .client-active-bar {
+            opacity: 1;
+            transform: scaleX(1);
+        }
+
+        .client-active-bar {
+            opacity: 0;
+            transform: scaleX(0.3);
+            transition: all 0.35s ease;
+        }
+
+        .clients-pagination .swiper-pagination-bullet {
+            background: rgba(30, 64, 175, 0.25);
+            opacity: 1;
+            width: 9px;
+            height: 9px;
+            transition: all 0.3s ease;
+        }
+
+        .clients-pagination .swiper-pagination-bullet-active {
+            background: #2563eb;
+            width: 26px;
+            border-radius: 9999px;
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.55);
+        }
+
+        /* Testimonials 3D Coverflow: Zero-Glitch Continuous Loop + Bluish-White Glossy + Pop-Up Backlight */
+        .reviews-3d-section {
+            position: relative;
+            background:
+                radial-gradient(circle at 0% 0%, rgba(29, 78, 216, 0.34) 0%, rgba(147, 197, 253, 0.22) 26%, transparent 55%),
+                radial-gradient(circle at 100% 100%, rgba(30, 64, 175, 0.36) 0%, rgba(96, 165, 250, 0.2) 28%, transparent 58%),
+                linear-gradient(135deg, #e8f1ff 0%, #f8fbff 46%, #e3efff 100%);
+            color: #0f172a;
+        }
+
+        .reviews-swiper {
+            width: 100%;
+            padding-top: 34px;
+            padding-bottom: 60px;
+            overflow: hidden;
+            touch-action: pan-y pinch-zoom;
+            overscroll-behavior-x: contain;
+        }
+
+        .reviews-swiper .swiper-slide {
+            position: relative;
+            width: 300px;
+            max-width: 86vw;
+            border-radius: 28px;
+            overflow: visible;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 22px 44px -16px rgba(30, 58, 138, 0.24);
+            backdrop-filter: blur(12px);
+            transition: box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        @media (min-width: 640px) {
+            .reviews-swiper .swiper-slide {
+                width: 410px;
+            }
+        }
+
+        .reviews-swiper .swiper-slide::before {
+            content: "";
+            position: absolute;
+            inset: -16px;
+            border-radius: 40px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.78) 0%, rgba(37, 99, 235, 0.5) 45%, rgba(165, 243, 252, 0.24) 70%, transparent 100%);
+            filter: blur(24px);
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .reviews-swiper .swiper-slide-active {
+            border-color: rgba(56, 189, 248, 0.95);
+            box-shadow:
+                0 0 0 2px rgba(255, 255, 255, 0.95),
+                0 0 36px 8px rgba(14, 165, 233, 0.42),
+                0 28px 65px -12px rgba(29, 78, 216, 0.38);
+            z-index: 20;
+        }
+
+        .reviews-swiper .swiper-slide-active::before {
+            opacity: 1;
+            transform: scale(1.06);
+        }
+
+        .reviews-card-inner {
+            border-radius: 26px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .reviews-swiper .swiper-pagination-bullet {
+            background: rgba(30, 64, 175, 0.25);
+            opacity: 1;
+            width: 9px;
+            height: 9px;
+            transition: all 0.25s ease;
+        }
+
+        .reviews-swiper .swiper-pagination-bullet-active {
+            background: linear-gradient(90deg, #0ea5e9, #2563eb);
+            width: 28px;
+            border-radius: 9999px;
+            box-shadow: 0 0 12px rgba(14, 165, 233, 0.65);
+        }
+
+        /* About Us: Template Match (Bluish-White Glossy + Floating Cards) */
+        .about-template-section {
+            position: relative;
+            background:
+                radial-gradient(circle at 82% 28%, rgba(56, 189, 248, 0.24) 0%, rgba(147, 197, 253, 0.16) 30%, transparent 60%),
+                radial-gradient(circle at 12% 80%, rgba(37, 99, 235, 0.14) 0%, transparent 50%),
+                linear-gradient(135deg, #f8fbff 0%, #eff5ff 50%, #f4f8ff 100%);
+        }
+
+        /* Compact Map + WhatsApp Section: Bluish-White Glossy + Map Glow */
+        .map-contact-glossy {
+            position: relative;
+            background:
+                radial-gradient(circle at 0% 0%, rgba(29, 78, 216, 0.30) 0%, rgba(147, 197, 253, 0.20) 28%, transparent 56%),
+                radial-gradient(circle at 100% 100%, rgba(30, 64, 175, 0.32) 0%, rgba(96, 165, 250, 0.18) 30%, transparent 60%),
+                linear-gradient(135deg, #e8f1ff 0%, #f8fbff 48%, #e3efff 100%);
+        }
+
+        .map-glow-frame {
+            position: relative;
+            border-radius: 24px;
+            border: 1.5px solid rgba(56, 189, 248, 0.9);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(239, 246, 255, 0.9));
+            box-shadow:
+                0 0 0 2px rgba(59, 130, 246, 0.32),
+                0 0 38px 6px rgba(14, 165, 233, 0.36),
+                0 22px 48px -14px rgba(29, 78, 216, 0.32);
+        }
+
+        .map-glow-frame::before {
+            content: "";
+            position: absolute;
+            inset: -10px;
+            border-radius: 32px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, rgba(37, 99, 235, 0.22) 55%, transparent 75%);
+            filter: blur(20px);
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+    <link rel="stylesheet" href="ritzy.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-50 border-b border-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center gap-6">
+                <!-- Logo -->
+                <div class="flex items-center shrink-0">
+                    <a href="#" class="flex items-center">
+                        <img src="Ritz.jpeg" alt="Ritz Digital Logo" class="h-16 sm:h-20 w-auto">
+                    </a>
+                </div>
+
+                <!-- Desktop Menu with Hover Pill Boxes & Contact Dropdown -->
+                <div class="hidden md:flex space-x-2 items-center font-semibold text-slate-700 whitespace-nowrap">
+                    <a href="#services" class="nav-pill-link inline-flex items-center gap-2">
+                        Services
+                    </a>
+                    <a href="#portfolio" class="nav-pill-link inline-flex items-center gap-2">
+                        Portfolio
+                    </a>
+                    <a href="#about" class="nav-pill-link inline-flex items-center gap-2">
+                        About Us
+                    </a>
+
+                    <!-- Contact Us Dropdown -->
+                    <div class="nav-group relative">
+                        <a href="#contact" class="nav-pill-link inline-flex items-center gap-1.5 cursor-pointer">
+                            <span>Contact Us</span>
+                            <i class="fas fa-chevron-down text-[10px] opacity-70"></i>
+                        </a>
+
+                        <!-- Dropdown Card -->
+                        <div class="nav-contact-dropdown absolute right-0 top-full pt-3 w-72 z-50">
+                            <div class="bg-white rounded-2xl shadow-2xl border border-blue-100 p-3 space-y-1.5">
+                                <!-- WhatsApp -->
+                                <a href="https://wa.me/917306861027" target="_blank" rel="noopener noreferrer"
+                                   class="flex items-center gap-3.5 p-2.5 rounded-xl hover:bg-emerald-50 transition-colors group">
+                                    <span class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg group-hover:scale-105 transition-transform shrink-0">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </span>
+                                    <div class="text-left leading-tight">
+                                        <span class="block text-xs font-bold text-slate-900">WhatsApp</span>
+                                        <span class="text-xs text-slate-500">+91 73068 61027</span>
+                                    </div>
+                                </a>
+
+                                <!-- Phone -->
+                                <a href="tel:+917306861027"
+                                   class="flex items-center gap-3.5 p-2.5 rounded-xl hover:bg-blue-50 transition-colors group">
+                                    <span class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-base group-hover:scale-105 transition-transform shrink-0">
+                                        <i class="fas fa-phone-alt"></i>
+                                    </span>
+                                    <div class="text-left leading-tight">
+                                        <span class="block text-xs font-bold text-slate-900">Call Us</span>
+                                        <span class="text-xs text-slate-500">+91 73068 61027</span>
+                                    </div>
+                                </a>
+
+                                <!-- Email -->
+                                <a href="mailto:ritzdigitalpta@gmail.com"
+                                   class="flex items-center gap-3.5 p-2.5 rounded-xl hover:bg-indigo-50 transition-colors group">
+                                    <span class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-base group-hover:scale-105 transition-transform shrink-0">
+                                        <i class="fas fa-envelope"></i>
+                                    </span>
+                                    <div class="text-left leading-tight overflow-hidden">
+                                        <span class="block text-xs font-bold text-slate-900">Email</span>
+                                        <span class="text-xs text-slate-500 truncate block">ritzdigitalpta@gmail.com</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:flex shrink-0">
+                    <a href="https://wa.me/917306861027" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-full font-semibold transition shadow-lg whitespace-nowrap inline-flex items-center">
+                        <i class="fab fa-whatsapp mr-2"></i>Get Free Audit
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Exact Reference Match Using first.jpeg Only) -->
+    <header class="hero-reference-section relative pt-10 pb-9 sm:pt-14 sm:pb-11 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-5 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-200 text-[11px] font-bold tracking-[0.12em] uppercase text-blue-700 mb-5">
+                        <i class="fas fa-bullseye text-blue-600"></i>
+                        SEO &bull; DIGITAL MARKETING &bull; WEB DESIGNING
+                    </span>
+
+                    <h1 class="text-4xl sm:text-5xl xl:text-[54px] font-extrabold leading-[1.08] tracking-tight text-slate-950 mb-5">
+    Rank Higher on
+    <span class="inline-block">
+        <span class="text-[#4285F4]">G</span><span class="text-[#EA4335]">o</span><span class="text-[#FBBC05]">o</span><span class="text-[#4285F4]">g</span><span class="text-[#34A853]">l</span><span class="text-[#EA4335]">e</span>
+    </span>
+    <br />
+    &amp; Grow Your
+    <span class="hero-business-underline">Business</span>
+</h1>
+
+                    <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed mb-3.5 max-w-xl mx-auto lg:mx-0">
+                        Ritz Digital is a leading SEO agency and digital marketing company helping businesses worldwide improve their online visibility, achieve higher Google search rankings, and attract quality leads through result-driven Search Engine Optimization (SEO), Local SEO, Technical SEO, and content marketing.
+                    </p>
+                    <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed mb-7 max-w-xl mx-auto lg:mx-0">
+                        We specialize in professional web development, website design, digital marketing, and SEO optimization services, empowering businesses to strengthen their online presence, reach their target audience, and grow faster in the competitive digital world.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start">
+                        <a href="https://wa.me/917306861027" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-7 py-3.5 rounded-full font-bold text-sm transition shadow-md">
+                            <span>Start a Project</span>
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                        <a href="#services"
+                           class="inline-flex items-center justify-center bg-white hover:bg-blue-50 border border-blue-900/70 text-blue-950 px-7 py-3.5 rounded-full font-bold text-sm transition">
+                            Our Services
+                        </a>
+                    </div>
+
+                    <!-- Trust Row -->
+                    <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                        <div class="flex -space-x-2">
+                            <span class="w-7 h-7 rounded-full bg-blue-700 text-white border-2 border-white flex items-center justify-center text-[10px] font-bold">R</span>
+                            <span class="w-7 h-7 rounded-full bg-sky-600 text-white border-2 border-white flex items-center justify-center text-[10px] font-bold">D</span>
+                            <span class="w-7 h-7 rounded-full bg-indigo-700 text-white border-2 border-white flex items-center justify-center text-[10px] font-bold">S</span>
+                            <span class="w-7 h-7 rounded-full bg-slate-800 text-white border-2 border-white flex items-center justify-center text-[10px] font-bold">+</span>
+                        </div>
+                        <div class="flex items-center gap-0.5 text-amber-400 text-xs">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-xs sm:text-sm text-slate-700 font-medium">
+                            Trusted by <strong class="text-slate-950 font-extrabold">250+</strong> Businesses Worldwide
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Visual: first.jpeg Only -->
+                <div class="lg:col-span-7">
+                    <img src="first.jpeg" alt="Ritz Digital Global SEO & Digital Marketing" class="w-full h-auto block rounded-2xl">
+                </div>
+            </div>
+
+            <!-- Bottom Stats Strip -->
+            <div class="mt-9 bg-white rounded-2xl border border-blue-100/80 shadow-sm px-4 sm:px-6 py-5">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 lg:divide-x divide-slate-200/80">
+                    <div class="flex items-center justify-center gap-3.5 px-2">
+                        <span class="text-blue-600 text-2xl sm:text-3xl shrink-0"><i class="fas fa-chart-bar"></i></span>
+                        <div class="text-left leading-tight">
+                            <span class="block text-xl sm:text-2xl font-extrabold text-slate-950">98%</span>
+                            <span class="text-xs text-slate-500 font-medium">Client Satisfaction</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center gap-3.5 px-2">
+                        <span class="text-blue-600 text-2xl sm:text-3xl shrink-0"><i class="fas fa-search"></i></span>
+                        <div class="text-left leading-tight">
+                            <span class="block text-xl sm:text-2xl font-extrabold text-slate-950">100+</span>
+                            <span class="text-xs text-slate-500 font-medium">Projects Delivered</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center gap-3.5 px-2">
+                        <span class="text-blue-600 text-2xl sm:text-3xl shrink-0"><i class="fas fa-globe"></i></span>
+                        <div class="text-left leading-tight">
+                            <span class="block text-xl sm:text-2xl font-extrabold text-slate-950">Global</span>
+                            <span class="text-xs text-slate-500 font-medium">SEO Expertise</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center gap-3.5 px-2">
+                        <span class="text-blue-600 text-2xl sm:text-3xl shrink-0"><i class="fas fa-rocket"></i></span>
+                        <div class="text-left leading-tight">
+                            <span class="block text-xl sm:text-2xl font-extrabold text-slate-950">Proven</span>
+                            <span class="text-xs text-slate-500 font-medium">Results That Grow</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="services-glossy-section py-20 overflow-hidden">
+        <div class="relative z-10 max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16 max-w-3xl mx-auto">
+                <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                    <span class="text-slate-950">Services We</span>
+                    <span class="services-title-gradient">Offer</span>
+                </h2>
+
+                <div class="w-24 h-1 mx-auto mt-4 rounded-full bg-gradient-to-r from-blue-900 via-blue-600 to-sky-400 shadow-[0_0_16px_rgba(37,99,235,0.65)]"></div>
+
+                <p class="text-slate-700 mt-4 text-sm sm:text-base font-medium">
+                    Tailored digital solutions to elevate your brand with clarity and impact.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Search Engine Service (SEO) -->
+                <div role="button" tabindex="0" onclick="openServiceModal('seo')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openServiceModal('seo');}" class="service-glow-card group relative overflow-hidden p-8 rounded-2xl hover:-translate-y-1.5 text-white cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    <div
+                        class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
+                        style="background-image: url('https://plus.unsplash.com/premium_photo-1685283298465-e52e933a3312?q=80&w=1025&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');"
+                    ></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/35 to-slate-900/10 group-hover:from-slate-950/70 group-hover:via-slate-900/45 transition-colors"></div>
+                    <div class="relative z-10 service-card-text-shadow">
+                        <div class="w-12 h-12 bg-white/25 text-white rounded-xl flex items-center justify-center mb-4 backdrop-blur-sm border border-white/30">
+                            <i class="fas fa-search text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white">Search Engine Optimization</h3>
+                        <p class="text-white leading-relaxed font-semibold">
+                            Improve your website ranking and drive more organic traffic
+                        </p>
+                        <span class="inline-flex items-center gap-1.5 mt-4 text-xs font-bold tracking-wider uppercase text-sky-200 group-hover:text-white transition-colors">
+                            Explore Strategy <i class="fas fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Website Designing -->
+                <div role="button" tabindex="0" onclick="openServiceModal('webDesign')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openServiceModal('webDesign');}" class="service-glow-card group relative overflow-hidden p-8 rounded-2xl hover:-translate-y-1.5 text-white cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    <div
+                        class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
+                        style="background-image: url('https://images.unsplash.com/photo-1487014679447-9f8336841d58?q=80&w=1305&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');"
+                    ></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/35 to-slate-900/10 group-hover:from-slate-950/70 group-hover:via-slate-900/45 transition-colors"></div>
+                    <div class="relative z-10 service-card-text-shadow">
+                        <div class="w-12 h-12 bg-white/25 text-white rounded-xl flex items-center justify-center mb-4 backdrop-blur-sm border border-white/30">
+                            <i class="fas fa-laptop-code text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white">Website Designing</h3>
+                        <p class="text-white leading-relaxed font-semibold">
+                            Responsive, modern, and fast-loading websites tailored to your brand
+                        </p>
+                        <span class="inline-flex items-center gap-1.5 mt-4 text-xs font-bold tracking-wider uppercase text-sky-200 group-hover:text-white transition-colors">
+                            Explore Strategy <i class="fas fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Graphic Design -->
+                <div role="button" tabindex="0" onclick="openServiceModal('graphicDesign')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openServiceModal('graphicDesign');}" class="service-glow-card group relative overflow-hidden p-8 rounded-2xl hover:-translate-y-1.5 text-white cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    <div
+                        class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
+                        style="background-image: url('https://images.unsplash.com/photo-1534670007418-fbb7f6cf32c3?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');"
+                    ></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/35 to-slate-900/10 group-hover:from-slate-950/70 group-hover:via-slate-900/45 transition-colors"></div>
+                    <div class="relative z-10 service-card-text-shadow">
+                        <div class="w-12 h-12 bg-white/25 text-white rounded-xl flex items-center justify-center mb-4 backdrop-blur-sm border border-white/30">
+                            <i class="fas fa-palette text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white">Graphics Designing</h3>
+                        <p class="text-white leading-relaxed font-semibold">
+                            Creative branding, social media posters, and printing solutions
+                        </p>
+                        <span class="inline-flex items-center gap-1.5 mt-4 text-xs font-bold tracking-wider uppercase text-sky-200 group-hover:text-white transition-colors">
+                            Explore Strategy <i class="fas fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Social Media Management -->
+                <div role="button" tabindex="0" onclick="openServiceModal('socialMedia')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openServiceModal('socialMedia');}" class="service-glow-card group relative overflow-hidden p-8 rounded-2xl hover:-translate-y-1.5 text-white cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    <div
+                        class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
+                        style="background-image: url('https://images.unsplash.com/photo-1724862936518-ae7fcfc052c1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');"
+                    ></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/35 to-slate-900/10 group-hover:from-slate-950/70 group-hover:via-slate-900/45 transition-colors"></div>
+                    <div class="relative z-10 service-card-text-shadow">
+                        <div class="w-12 h-12 bg-white/25 text-white rounded-xl flex items-center justify-center mb-4 backdrop-blur-sm border border-white/30">
+                            <i class="fas fa-share-alt text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white">Social Media Management</h3>
+                        <p class="text-white leading-relaxed font-semibold">
+                            Content planning, scheduling, audience growth, and campaign tracking
+                        </p>
+                        <span class="inline-flex items-center gap-1.5 mt-4 text-xs font-bold tracking-wider uppercase text-sky-200 group-hover:text-white transition-colors">
+                            Explore Strategy <i class="fas fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Reel and Video Creation -->
+                <div role="button" tabindex="0" onclick="openServiceModal('reelsVideo')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openServiceModal('reelsVideo');}" class="service-glow-card group relative overflow-hidden p-8 rounded-2xl hover:-translate-y-1.5 text-white cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    <div
+                        class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
+                        style="background-image: url('https://plus.unsplash.com/premium_photo-1710961232986-36cead00da3c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');"
+                    ></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/35 to-slate-900/10 group-hover:from-slate-950/70 group-hover:via-slate-900/45 transition-colors"></div>
+                    <div class="relative z-10 service-card-text-shadow">
+                        <div class="w-12 h-12 bg-white/25 text-white rounded-xl flex items-center justify-center mb-4 backdrop-blur-sm border border-white/30">
+                            <i class="fas fa-video text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white">Reel and Video Creation</h3>
+                        <p class="text-white leading-relaxed font-semibold">
+                            Engaging short-form reels, promotional edits, and brand storytelling videos
+                        </p>
+                        <span class="inline-flex items-center gap-1.5 mt-4 text-xs font-bold tracking-wider uppercase text-sky-200 group-hover:text-white transition-colors">
+                            Explore Strategy <i class="fas fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Branding and Printing -->
+                <div role="button" tabindex="0" onclick="openServiceModal('brandingPrinting')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openServiceModal('brandingPrinting');}" class="service-glow-card group relative overflow-hidden p-8 rounded-2xl hover:-translate-y-1.5 text-white cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    <div
+                        class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
+                        style="background-image: url('https://images.unsplash.com/photo-1662410945107-e3e6927e828d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');"
+                    ></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/35 to-slate-900/10 group-hover:from-slate-950/70 group-hover:via-slate-900/45 transition-colors"></div>
+                    <div class="relative z-10 service-card-text-shadow">
+                        <div class="w-12 h-12 bg-white/25 text-white rounded-xl flex items-center justify-center mb-4 backdrop-blur-sm border border-white/30">
+                            <i class="fas fa-print text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold mb-3 text-white">Branding and Printing</h3>
+                        <p class="text-white font-semibold leading-relaxed">
+                            Brand identity kits, brochures, business cards, and high-quality print materials
+                        </p>
+                        <span class="inline-flex items-center gap-1.5 mt-4 text-xs font-bold tracking-wider uppercase text-sky-200 group-hover:text-white transition-colors">
+                            Explore Strategy <i class="fas fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial Split Drawer-Modal for Services -->
+    <div id="serviceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-4" onclick="if (event.target === this) closeServiceModal();">
+        <div class="service-drawer-animate bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-200/80 grid grid-cols-1 md:grid-cols-12 max-h-[92vh]">
+            <div id="serviceModalLeft" class="md:col-span-4 bg-gradient-to-br from-slate-950 via-blue-950 to-blue-900 text-white p-8 flex flex-col justify-between relative">
+                <div>
+                    <div id="serviceModalIconWrap" class="w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-2xl mb-6">
+                        <i id="serviceModalIcon" class="fas fa-search"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-blue-300 block mb-2">
+                        Ritz Digital Blueprint
+                    </span>
+                    <h3 id="serviceModalTitle" class="text-2xl font-extrabold leading-snug tracking-tight"></h3>
+                    <p id="serviceModalTagline" class="mt-3 text-sm text-blue-100/90 leading-relaxed font-medium"></p>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-white/15">
+                    <div class="text-[11px] uppercase tracking-[0.16em] text-blue-200/80 mb-2">Market Reach</div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-xs font-semibold text-white">
+                        <i class="fas fa-globe text-blue-300"></i>
+                        <span id="serviceModalPill">Global Markets &bull; Canada Ready</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-8 p-7 sm:p-9 overflow-y-auto relative bg-white">
+                <button type="button" onclick="closeServiceModal()" aria-label="Close service modal" class="absolute top-5 right-5 w-9 h-9 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-950 text-xl leading-none transition-colors cursor-pointer">&times;</button>
+
+                <div class="space-y-6 pr-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">Overview &amp; Architecture</span>
+                        <p id="serviceModalOverview" class="mt-2 text-[15px] text-slate-700 leading-relaxed"></p>
+                    </div>
+
+                    <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-5">
+                        <span class="text-xs font-bold uppercase tracking-[0.16em] text-slate-900 flex items-center gap-2">
+                            <i class="fas fa-coins text-blue-600"></i>
+                            Why Ritz &amp; Cost Efficiency
+                        </span>
+                        <p id="serviceModalEfficiency" class="mt-2 text-sm sm:text-[15px] text-slate-600 leading-relaxed"></p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-slate-100">
+                        <span class="text-xs text-slate-500">Tailored retainers &amp; transparent execution worldwide.</span>
+                        <a id="serviceModalCta" href="https://wa.me/917306861027" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full text-sm font-semibold transition shadow-md">
+                            <i class="fab fa-whatsapp"></i>Request Audit on WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="featured-works-glossy py-16 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 relative z-10">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 text-center">
+                       Portfolio Gallery
+                    </h2>
+                </div>
+                <span class="text-sm font-semibold text-blue-700 flex items-center gap-1 animate-pulse">
+                    Swipe <span aria-hidden="true">&rarr;</span>
+                </span>
+            </div>
+
+            <div class="swiper workSwiper pb-12">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <a href="https://Stjconstruction.ca" target="_blank" rel="noopener noreferrer"
+                           class="block rounded-2xl overflow-hidden bg-white/95 border border-white shadow-lg hover:shadow-xl transition-all">
+                            <img src="Cons.jpeg" alt="SJ Construction" class="w-full h-96 object-cover object-top" />
+                            <div class="p-5 text-center">
+                                <h3 class="text-lg font-semibold text-gray-900">SJ Construction</h3>
+                                <p class="text-xs text-gray-500 mt-1">Click to visit website</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="seo.html" target="_blank" rel="noopener noreferrer"
+                           class="block rounded-2xl overflow-hidden bg-white/95 border border-white shadow-lg hover:shadow-xl transition-all">
+                            <img src="seo.jpeg" alt="Search Engine Optimization" class="w-full h-96 object-cover object-top" />
+                            <div class="p-5 text-center">
+                                <h3 class="text-lg font-semibold text-gray-900">Search Engine Optimization</h3>
+                                <p class="text-xs text-gray-500 mt-1">Digital Marketing</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="https://Asrbuildingsupplies.com" target="_blank" rel="noopener noreferrer"
+                           class="block rounded-2xl overflow-hidden bg-white/95 border border-white shadow-lg hover:shadow-xl transition-all">
+                            <img src="asr.jpeg" alt="ASR Project" class="w-full h-96 object-cover object-top" />
+                            <div class="p-5 text-center">
+                                <h3 class="text-lg font-semibold text-gray-900">ASR Project</h3>
+                                <p class="text-xs text-gray-500 mt-1">Featured Design Work</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="https://redotter.ca" target="_blank" rel="noopener noreferrer"
+                           class="block rounded-2xl overflow-hidden bg-white/95 border border-white shadow-lg hover:shadow-xl transition-all">
+                            <img src="red2.jpeg" alt="Plumbing Website" class="w-full h-96 object-cover object-top" />
+                            <div class="p-5 text-center">
+                                <h3 class="text-lg font-semibold text-gray-900">Plumbing Website</h3>
+                                <p class="text-xs text-gray-500 mt-1">Creative Campaign</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <button type="button" onclick="openPortfolioModal('healthcare')"
+                           class="w-full text-left block rounded-2xl overflow-hidden bg-white/95 border border-white shadow-lg hover:shadow-xl transition-all cursor-pointer">
+                            <img src="hospital.jpeg" alt="Healthcare Project" class="w-full h-96 object-cover object-top block" />
+                            <div class="p-5 text-center bg-white/95">
+                                <h3 class="text-lg font-semibold text-gray-900">Healthcare Project</h3>
+                                <p class="text-xs text-blue-600 font-medium mt-1">Click for SEO &amp; impact details</p>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="packaging.html" target="_blank" rel="noopener noreferrer"
+                           class="block rounded-2xl overflow-hidden bg-white/95 border border-white shadow-lg hover:shadow-xl transition-all">
+                            <img src="chocolate.jpeg" alt="Product Packaging & label Design" class="w-full h-96 object-cover object-top" />
+                            <div class="p-5 text-center">
+                                <h3 class="text-lg font-semibold text-gray-900">Product Packaging & label Design</h3>
+                                <p class="text-xs text-gray-500 mt-1">Brand &amp; Packaging</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <button type="button" onclick="openPortfolioModal('oscar')"
+                           class="w-full text-left block rounded-2xl overflow-hidden bg-white/95 border border-white shadow-lg hover:shadow-xl transition-all cursor-pointer">
+                            <img src="oscar.jpeg" alt="Oscar Curtains" class="w-full h-96 object-cover object-top" />
+                            <div class="p-5 text-center">
+                                <h3 class="text-lg font-semibold text-gray-900">Oscar Curtains</h3>
+                                <p class="text-xs text-blue-600 font-medium mt-1">Click for SEO &amp; impact details</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Case Study Modal -->
+    <div id="portfolioModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-sm p-4" onclick="if (event.target === this) closePortfolioModal();">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl border border-blue-100 relative max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closePortfolioModal()" aria-label="Close modal" class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-900 text-xl leading-none transition-colors cursor-pointer">&times;</button>
+
+            <div class="flex flex-col items-center text-center">
+                <div class="w-28 h-28 rounded-2xl bg-slate-50 border border-slate-100 p-2 flex items-center justify-center mb-5 shadow-sm overflow-hidden">
+                    <img id="portfolioModalImg" src="" alt="" class="w-full h-full object-cover rounded-xl">
+                </div>
+
+                <span class="text-[11px] font-semibold tracking-[0.18em] text-blue-700 uppercase mb-1">
+                    Ritz Digital Impact &amp; SEO
+                </span>
+                <h3 id="portfolioModalTitle" class="text-2xl font-bold text-slate-900 tracking-tight"></h3>
+
+                <div class="w-12 h-1 bg-blue-600/20 rounded-full my-4"></div>
+
+                <p id="portfolioModalDesc" class="text-[15px] text-slate-600 leading-relaxed text-left"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Our Clients Section -->
+    <section id="clients" class="clients-glossy-section py-20 px-4 overflow-hidden">
+        <div class="pointer-events-none hidden md:block absolute top-14 right-10 w-24 h-24 clients-dot-grid opacity-70"></div>
+        <div class="pointer-events-none hidden md:block absolute bottom-20 left-10 w-24 h-24 clients-dot-grid opacity-70"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto">
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center justify-center gap-4 mb-4">
+                    <span class="hidden sm:block w-14 h-[1px] bg-blue-900/25"></span>
+                    <span class="px-5 py-1.5 rounded-full bg-white/80 border border-white shadow-sm backdrop-blur-md text-[11px] font-bold tracking-[0.26em] text-slate-600 uppercase">
+                        Our Clients
+                    </span>
+                    <span class="hidden sm:block w-14 h-[1px] bg-blue-900/25"></span>
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-950">
+                    Trusted by <span class="text-blue-600">Industry Leaders</span>
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-3 max-w-xl mx-auto font-medium">
+                    We&rsquo;re proud to work with innovative brands and forward-thinking organizations.
+                </p>
+            </div>
+
+            <div class="relative px-2 sm:px-10">
+                <button type="button" id="clientsPrevBtn" aria-label="Previous client"
+                        class="hidden sm:flex absolute left-0 top-1/2 -translate-y-6 z-30 w-11 h-11 rounded-full bg-white/90 hover:bg-white border border-blue-100 text-slate-800 shadow-lg items-center justify-center transition cursor-pointer">
+                    <i class="fas fa-chevron-left text-sm"></i>
+                </button>
+
+                <button type="button" id="clientsNextBtn" aria-label="Next client"
+                        class="hidden sm:flex absolute right-0 top-1/2 -translate-y-6 z-30 w-11 h-11 rounded-full bg-white/90 hover:bg-white border border-blue-100 text-slate-800 shadow-lg items-center justify-center transition cursor-pointer">
+                    <i class="fas fa-chevron-right text-sm"></i>
+                </button>
+
+                <div class="swiper clients-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide" data-client-title="Red Otter Plumbing" data-client-logo="logo1.jpeg">
+                            <div class="flex flex-col items-center justify-center p-6 w-full h-full">
+                                <img src="logo1.jpeg" alt="Red Otter Plumbing" class="w-32 h-32 sm:w-36 sm:h-36 object-contain pointer-events-none">
+                                <span class="client-active-bar mt-3 w-10 h-1 rounded-full bg-blue-600"></span>
+                            </div>
+                        </div>
+                        <div class="swiper-slide" data-client-title="Oscar Curtains" data-client-logo="logo2.jpeg">
+                            <div class="flex flex-col items-center justify-center p-6 w-full h-full">
+                                <img src="logo2.jpeg" alt="Oscar Curtains" class="w-32 h-32 sm:w-36 sm:h-36 object-contain pointer-events-none">
+                                <span class="client-active-bar mt-3 w-10 h-1 rounded-full bg-blue-600"></span>
+                            </div>
+                        </div>
+                        <div class="swiper-slide" data-client-title="STJ Construction" data-client-logo="logo3.jpeg">
+                            <div class="flex flex-col items-center justify-center p-6 w-full h-full">
+                                <img src="logo3.jpeg" alt="STJ Construction" class="w-32 h-32 sm:w-36 sm:h-36 object-contain pointer-events-none">
+                                <span class="client-active-bar mt-3 w-10 h-1 rounded-full bg-blue-600"></span>
+                            </div>
+                        </div>
+                        <div class="swiper-slide" data-client-title="MotoVolt" data-client-logo="logo4.jpeg">
+                            <div class="flex flex-col items-center justify-center p-6 w-full h-full">
+                                <img src="logo4.jpeg" alt="MotoVolt" class="w-32 h-32 sm:w-36 sm:h-36 object-contain pointer-events-none">
+                                <span class="client-active-bar mt-3 w-10 h-1 rounded-full bg-blue-600"></span>
+                            </div>
+                        </div>
+                        <div class="swiper-slide" data-client-title="Idukki Gold" data-client-logo="logo5.jpeg">
+                            <div class="flex flex-col items-center justify-center p-6 w-full h-full">
+                                <img src="logo5.jpeg" alt="Idukki Gold" class="w-32 h-32 sm:w-36 sm:h-36 object-contain pointer-events-none">
+                                <span class="client-active-bar mt-3 w-10 h-1 rounded-full bg-blue-600"></span>
+                            </div>
+                        </div>
+                        <div class="swiper-slide" data-client-title="ASR Building Supplies" data-client-logo="logo6.jpeg">
+                            <div class="flex flex-col items-center justify-center p-6 w-full h-full">
+                                <img src="logo6.jpeg" alt="ASR Building Supplies" class="w-32 h-32 sm:w-36 sm:h-36 object-contain pointer-events-none">
+                                <span class="client-active-bar mt-3 w-10 h-1 rounded-full bg-blue-600"></span>
+                            </div>
+                        </div>
+                        <div class="swiper-slide" data-client-title="Anglo" data-client-logo="logo7.jpeg">
+                            <div class="flex flex-col items-center justify-center p-6 w-full h-full">
+                                <img src="logo7.jpeg" alt="Anglo" class="w-32 h-32 sm:w-36 sm:h-36 object-contain pointer-events-none">
+                                <span class="client-active-bar mt-3 w-10 h-1 rounded-full bg-blue-600"></span>
+                            </div>
+                        </div>
+                        <div class="swiper-slide" data-client-title="Volta" data-client-logo="logo8.jpeg">
+                            <div class="flex flex-col items-center justify-center p-6 w-full h-full">
+                                <img src="logo8.jpeg" alt="Volta" class="w-32 h-32 sm:w-36 sm:h-36 object-contain pointer-events-none">
+                                <span class="client-active-bar mt-3 w-10 h-1 rounded-full bg-blue-600"></span>
+                            </div>
+                        </div>
+                        <div class="swiper-slide" data-client-title="Alnaji Soap" data-client-logo="logo9.jpeg">
+                            <div class="flex flex-col items-center justify-center p-6 w-full h-full">
+                                <img src="logo9.jpeg" alt="Alnaji Soap" class="w-32 h-32 sm:w-36 sm:h-36 object-contain pointer-events-none">
+                                <span class="client-active-bar mt-3 w-10 h-1 rounded-full bg-blue-600"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-pagination clients-pagination"></div>
+                </div>
+            </div>
+
+            <div class="mt-6 max-w-4xl mx-auto bg-white/65 backdrop-blur-md border border-white rounded-full px-6 sm:px-8 py-4 shadow-lg flex items-center justify-between gap-5">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-full bg-blue-50 border border-blue-200/70 flex items-center justify-center text-blue-600 text-xl shrink-0">
+                        <i class="far fa-handshake"></i>
+                    </div>
+                    <div class="w-[1px] h-9 bg-slate-300/80 hidden sm:block"></div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">Building Partnerships for a Better Tomorrow</h3>
+                        <p class="text-xs text-slate-600">Our clients are at the heart of what we do. Swipe or tap any logo for details.</p>
+                    </div>
+                </div>
+                <span class="hidden md:block w-28 h-[1.5px] bg-blue-900/25 shrink-0"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Details Modal -->
+    <div id="clientModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-sm p-4" onclick="if(event.target === this) closeClientModal()">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl border border-blue-100 relative max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeClientModal()" aria-label="Close modal" class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-900 text-xl leading-none transition-colors cursor-pointer">&times;</button>
+
+            <div class="flex flex-col items-center text-center">
+                <div class="w-28 h-28 rounded-2xl bg-slate-50 border border-slate-100 p-3 flex items-center justify-center mb-5 shadow-sm">
+                    <img id="clientModalImg" src="" alt="" class="w-full h-full object-contain">
+                </div>
+
+                <span class="text-[11px] font-semibold tracking-[0.18em] text-blue-700 uppercase mb-1">
+                    SEO &amp; Branding Contribution
+                </span>
+                <h3 id="clientModalTitle" class="text-2xl font-bold text-slate-900 tracking-tight"></h3>
+
+                <div class="w-12 h-1 bg-blue-600/20 rounded-full my-4"></div>
+
+                <p id="clientModalDesc" class="text-[15px] text-slate-600 leading-relaxed text-left"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials / Client Reviews Section -->
+    <section id="reviews" class="reviews-3d-section relative py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="mb-12 text-center sm:text-left">
+                <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase text-blue-700 bg-white/85 border border-white px-4 py-1.5 rounded-full shadow-sm backdrop-blur-md">
+                    <i class="fas fa-sparkles text-[11px] text-sky-500"></i> Verified Client Proof
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mt-4 text-slate-950">
+                    Testimonials &amp; <span class="text-blue-600">Client Reviews</span>
+                </h2>
+            </div>
+
+            <div class="swiper reviews-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide group">
+                        <div class="reviews-card-inner aspect-[4/5] w-full bg-slate-900">
+                            <img src="rev1.jpeg" alt="Client Review 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent p-5">
+                                <span class="text-[11px] uppercase tracking-[0.18em] text-sky-300 font-semibold">Review 01</span>
+                                <p class="text-sm font-bold text-white">Client Feedback Snapshot</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide group">
+                        <div class="reviews-card-inner aspect-[4/5] w-full bg-slate-900">
+                            <img src="rev2.jpeg" alt="Client Review 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent p-5">
+                                <span class="text-[11px] uppercase tracking-[0.18em] text-sky-300 font-semibold">Review 02</span>
+                                <p class="text-sm font-bold text-white">Client Feedback Snapshot</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide group">
+                        <div class="reviews-card-inner aspect-[4/5] w-full bg-white flex items-center justify-center">
+                            <img src="rev3.jpeg" alt="Client Review 3" class="w-full h-full object-contain scale-110">
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent p-5">
+                                <span class="text-[11px] uppercase tracking-[0.18em] text-sky-300 font-semibold">Review 03</span>
+                                <p class="text-sm font-bold text-white">Client Feedback Snapshot</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide group">
+                        <div class="reviews-card-inner aspect-[4/5] w-full bg-white flex items-center justify-center">
+                            <img src="rev4.jpeg" alt="Client Review 4" class="w-full h-full object-contain scale-110">
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent p-5">
+                                <span class="text-[11px] uppercase tracking-[0.18em] text-sky-300 font-semibold">Review 04</span>
+                                <p class="text-sm font-bold text-white">Client Feedback Snapshot</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-pagination reviews-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (Template Match) -->
+    <section id="about" class="about-template-section relative pt-20 pb-14 overflow-hidden">
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Top Split Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-blue-100 shadow-sm text-xs font-bold tracking-[0.2em] uppercase text-slate-800">
+                        <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                        About Us
+                    </span>
+
+                    <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] text-slate-950">
+                        Global Digital Marketing Agency for
+                        <span class="text-blue-600">SEO, Social Media Marketing &amp; Lead Generation</span>
+                    </h2>
+
+                    <div class="w-40 h-1 rounded-full bg-gradient-to-r from-blue-600 via-sky-500 to-blue-200"></div>
+
+                    <p class="text-[15px] sm:text-base text-slate-600 leading-relaxed max-w-xl">
+                        Ritz Digital is a global digital marketing agency helping brands grow online through SEO services, social media marketing, Google Ads, and website development. We partner with businesses worldwide to improve Google rankings, organic website traffic, brand visibility, and quality lead generation with data-driven digital marketing strategies.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#services"
+                           class="inline-flex items-center gap-3 bg-gradient-to-r from-blue-700 to-blue-500 hover:from-blue-800 hover:to-blue-600 text-white font-bold text-sm px-6 py-3.5 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
+                            <span>Explore Our Services</span>
+                            <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs">
+                                <i class="fas fa-arrow-right"></i>
+                            </span>
+                        </a>
+
+                        <a href="#map-contact"
+                           class="inline-flex items-center gap-2.5 bg-white hover:bg-blue-50 text-slate-900 border border-slate-200 font-bold text-sm px-6 py-3.5 rounded-full shadow-sm hover:border-blue-300 transition-all">
+                            <span>Get In Touch</span>
+                            <i class="fas fa-arrow-right text-xs text-blue-600"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Image + Floating Stat Cards -->
+                <div class="lg:col-span-6 relative flex justify-center">
+                    <div class="relative w-full max-w-lg">
+                        <!-- Main Image Card -->
+                        <div class="rounded-3xl overflow-hidden border border-white/90 bg-white/80 shadow-[0_24px_60px_-15px_rgba(29,78,216,0.30)]">
+                            <img src="about2.jpeg" alt="Ritz Digital Global Marketing" class="w-full h-80 sm:h-[380px] object-cover block">
+                        </div>
+
+                        <!-- Top-Right Floating Card: 100+ Projects -->
+                        <div class="hidden sm:flex items-center gap-3 absolute -top-5 -right-5 bg-white/95 backdrop-blur-md border border-blue-100 rounded-2xl px-4 py-3 shadow-xl">
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="leading-tight">
+                                <span class="block text-xl font-extrabold text-slate-950">100+</span>
+                                <span class="text-xs text-slate-500 font-medium">Projects Delivered</span>
+                            </div>
+                        </div>
+
+                        <!-- Bottom-Left Floating Card: 98% Satisfaction -->
+                        <div class="hidden sm:flex items-center gap-3 absolute bottom-10 -left-7 bg-white/95 backdrop-blur-md border border-blue-100 rounded-2xl px-4 py-3 shadow-xl">
+                            <div class="w-10 h-10 rounded-xl bg-sky-50 text-blue-600 flex items-center justify-center text-lg">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="leading-tight">
+                                <span class="block text-xl font-extrabold text-slate-950">98%</span>
+                                <span class="text-xs text-slate-500 font-medium">Client Satisfaction</span>
+                            </div>
+                        </div>
+
+                        <!-- Bottom-Right Floating Pill: Trusted Digital Partner -->
+                        <div class="inline-flex items-center gap-2 absolute -bottom-4 right-5 bg-gradient-to-r from-slate-900 to-blue-900 text-white rounded-full px-4 py-2 shadow-xl border border-white/15">
+                            <span class="w-5 h-5 rounded-full bg-white text-blue-700 flex items-center justify-center text-[10px]">
+                                <i class="fas fa-check"></i>
+                            </span>
+                            <span class="text-xs font-bold tracking-wide">Trusted Digital Partner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Stats Strip -->
+            <div class="mt-16 bg-white/90 backdrop-blur-md rounded-3xl border border-white shadow-[0_18px_45px_-20px_rgba(30,58,138,0.20)] overflow-hidden">
+                <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200/80">
+                    <div class="py-7 px-4 text-center">
+                        <span class="block text-3xl sm:text-4xl font-extrabold text-slate-950">50+</span>
+                        <span class="text-xs sm:text-sm text-slate-500 font-medium mt-1 block">Happy Clients</span>
+                    </div>
+                    <div class="py-7 px-4 text-center">
+                        <span class="block text-3xl sm:text-4xl font-extrabold text-slate-950">100+</span>
+                        <span class="text-xs sm:text-sm text-slate-500 font-medium mt-1 block">Projects Completed</span>
+                    </div>
+                    <div class="py-7 px-4 text-center">
+                        <span class="block text-3xl sm:text-4xl font-extrabold text-slate-950">5+</span>
+                        <span class="text-xs sm:text-sm text-slate-500 font-medium mt-1 block">Years of Experience</span>
+                    </div>
+                    <div class="py-7 px-4 text-center">
+                        <span class="block text-3xl sm:text-4xl font-extrabold text-slate-950">10+</span>
+                        <span class="text-xs sm:text-sm text-slate-500 font-medium mt-1 block">Industries Served</span>
+                    </div>
+                </div>
+
+                <!-- 4 Core Capability Icons -->
+                <div class="bg-blue-50/70 border-t border-blue-100/80 px-6 py-7 grid grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="flex flex-col items-center text-center gap-2.5">
+                        <span class="w-12 h-12 rounded-2xl bg-white text-blue-600 shadow-sm border border-blue-100 flex items-center justify-center text-xl">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <span class="text-xs sm:text-sm font-bold text-slate-900">Search Engine Optimization</span>
+                    </div>
+                    <div class="flex flex-col items-center text-center gap-2.5">
+                        <span class="w-12 h-12 rounded-2xl bg-white text-blue-600 shadow-sm border border-blue-100 flex items-center justify-center text-xl">
+                            <i class="fas fa-bullhorn"></i>
+                        </span>
+                        <span class="text-xs sm:text-sm font-bold text-slate-900">Social Media Marketing</span>
+                    </div>
+                    <div class="flex flex-col items-center text-center gap-2.5">
+                        <span class="w-12 h-12 rounded-2xl bg-white text-blue-600 shadow-sm border border-blue-100 flex items-center justify-center text-xl">
+                            <i class="fab fa-google"></i>
+                        </span>
+                        <span class="text-xs sm:text-sm font-bold text-slate-900">Google Ads</span>
+                    </div>
+                    <div class="flex flex-col items-center text-center gap-2.5">
+                        <span class="w-12 h-12 rounded-2xl bg-white text-blue-600 shadow-sm border border-blue-100 flex items-center justify-center text-xl">
+                            <i class="fas fa-code"></i>
+                        </span>
+                        <span class="text-xs sm:text-sm font-bold text-slate-900">Website Development</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compact Half-Page Map & WhatsApp Message Section (Bluish-White Glossy + Map Glow) -->
+    <section id="map-contact" class="map-contact-glossy py-14 px-4 sm:px-6 lg:px-8 overflow-hidden border-t border-white/60">
+        <div class="relative z-10 max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+                <div>
+                    <span class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.22em] uppercase text-blue-700 bg-white/85 border border-white px-3.5 py-1 rounded-full shadow-sm">
+                        <i class="fas fa-map-marker-alt text-sky-500"></i> Visit &amp; Message
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 mt-2">
+                        Find <span class="text-blue-600">Ritz-Digital</span> &amp; Send a Message
+                    </h2>
+                </div>
+                <a href="https://maps.app.goo.gl/ZjhL1tPSG2RHo7278?g_st=ac" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-blue-700 bg-white/90 hover:bg-white border border-blue-200 px-4 py-2 rounded-full shadow-sm transition self-start sm:self-auto">
+                    <i class="fas fa-external-link-alt text-xs"></i> Open in Google Maps
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Left: Glowing Map + Full-Width Office Address -->
+                <div class="lg:col-span-6 flex flex-col gap-4">
+                    <div class="map-glow-frame overflow-hidden h-64 sm:h-72">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3937.757343733821!2d76.78123517438064!3d9.265963790805039!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b06151d8e46f9e9%3A0xb60718bdec04faad!2sRitz-Digital!5e0!3m2!1sen!2sin!4v1797786985495!5m2!1sen!2sin"
+                            title="Ritz-Digital Google Maps Location"
+                            class="w-full h-full border-0 block"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin">
+                        </iframe>
+                    </div>
+
+                    <div class="bg-white/92 backdrop-blur-md rounded-2xl p-5 border border-white shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-11 h-11 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center text-lg shrink-0">
+                                <i class="fas fa-building"></i>
+                            </span>
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Office Address</p>
+                                <p class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">Ritz-Digital, Pathanamthitta, Kerala, India</p>
+                                <p class="text-xs text-slate-600 mt-0.5">Global SEO, Web Development &amp; Brand Identity Studio</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                            <a href="https://wa.me/917306861027" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl hover:bg-emerald-100 transition">
+                                <i class="fab fa-whatsapp"></i> +91 73068 61027
+                            </a>
+                            <a href="tel:+917306861027"
+                               class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-3.5 py-2 rounded-xl hover:bg-blue-100 transition">
+                                <i class="fas fa-phone-alt"></i> Call
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Send a Message (WhatsApp + Country Code & Validation) -->
+                <div class="lg:col-span-6 bg-white/92 backdrop-blur-md rounded-3xl p-6 border border-blue-100 shadow-xl flex flex-col justify-center">
+                    <h3 class="text-xl font-extrabold text-slate-950">Send a Message</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">Select your country code and send your inquiry directly to WhatsApp.</p>
+
+                    <form id="whatsappMapForm" novalidate class="mt-4 space-y-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label for="waName" class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+                                <input id="waName" type="text" required placeholder="Your name"
+                                       class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+                            </div>
+
+                            <div>
+                                <label for="waPhone" class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp</label>
+                                <div id="waPhoneWrap" class="flex rounded-xl border border-slate-200 bg-white overflow-hidden focus-within:border-blue-500 transition">
+                                    <select id="waCountryCode" aria-label="Country Code"
+                                            class="bg-slate-50 border-r border-slate-200 px-2.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer max-w-[132px]">
+                                        <option value="+91" data-min="10" data-max="10" data-country="India" selected>🇮🇳 +91 (India)</option>
+                                        <option value="+971" data-min="9" data-max="9" data-country="UAE">🇦🇪 +971 (UAE)</option>
+                                        <option value="+966" data-min="9" data-max="9" data-country="Saudi Arabia">🇸🇦 +966 (Saudi Arabia)</option>
+                                        <option value="+974" data-min="8" data-max="8" data-country="Qatar">🇶🇦 +974 (Qatar)</option>
+                                        <option value="+968" data-min="8" data-max="8" data-country="Oman">🇴🇲 +968 (Oman)</option>
+                                        <option value="+965" data-min="8" data-max="8" data-country="Kuwait">🇰🇼 +965 (Kuwait)</option>
+                                        <option value="+973" data-min="8" data-max="8" data-country="Bahrain">🇧🇭 +973 (Bahrain)</option>
+                                        <option value="+65" data-min="8" data-max="8" data-country="Singapore">🇸🇬 +65 (Singapore)</option>
+                                        <option value="+60" data-min="9" data-max="10" data-country="Malaysia">🇲🇾 +60 (Malaysia)</option>
+                                        <option value="+81" data-min="10" data-max="11" data-country="Japan">🇯🇵 +81 (Japan)</option>
+                                        <option value="+82" data-min="9" data-max="11" data-country="South Korea">🇰🇷 +82 (South Korea)</option>
+                                        <option value="+86" data-min="11" data-max="11" data-country="China">🇨🇳 +86 (China)</option>
+                                        <option value="+94" data-min="9" data-max="9" data-country="Sri Lanka">🇱🇰 +94 (Sri Lanka)</option>
+                                        <option value="+880" data-min="10" data-max="10" data-country="Bangladesh">🇧🇩 +880 (Bangladesh)</option>
+                                        <option value="+1" data-min="10" data-max="10" data-country="USA / Canada">🇺🇸 +1 (USA / Canada)</option>
+                                        <option value="+44" data-min="10" data-max="11" data-country="UK">🇬🇧 +44 (UK)</option>
+                                        <option value="+41" data-min="9" data-max="9" data-country="Switzerland">🇨🇭 +41 (Switzerland)</option>
+                                        <option value="+49" data-min="10" data-max="11" data-country="Germany">🇩🇪 +49 (Germany)</option>
+                                        <option value="+61" data-min="9" data-max="9" data-country="Australia">🇦🇺 +61 (Australia)</option>
+                                    </select>
+                                    <input id="waPhone" type="tel" inputmode="numeric" required placeholder="10-digit number"
+                                           class="w-full px-3 py-2.5 text-sm focus:outline-none bg-transparent">
+                                </div>
+                                <p id="waPhoneError" class="hidden text-xs font-semibold text-red-600 mt-1">Please give a valid number</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="waMessage" class="block text-xs font-semibold text-slate-700 mb-1">Message</label>
+                            <textarea id="waMessage" rows="3" required placeholder="Tell us about your SEO, website, or branding project..."
+                                      class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-500"></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fab fa-whatsapp text-base"></i> Send via WhatsApp (+91 73068 61027)
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer Section -->
+    <footer id="contact" class="relative bg-gradient-to-r from-blue-900 via-blue-800 to-blue-700 text-white pt-16 pb-8 overflow-hidden border-t border-white/15">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-white/20">
+                <div class="md:col-span-4 space-y-6">
+                    <div>
+                        <a href="#" class="inline-flex items-center gap-2 text-3xl font-extrabold tracking-tight text-white">
+                            Ritz <span class="text-blue-200">Digital</span>
+                        </a>
+                        <p class="text-sm text-blue-100/90 mt-2 max-w-xs leading-relaxed">
+                            Global SEO, Web Development, and Creative Branding tailored for ambitious brands worldwide.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-blue-200 mb-3">Social</h4>
+                        <div class="flex items-center gap-3">
+                            <a href="https://www.facebook.com/share/1e4HLrTKUR/" target="_blank" rel="noopener noreferrer" aria-label="Ritz Digital on Facebook"
+                               class="w-11 h-11 rounded-full bg-white text-blue-900 flex items-center justify-center shadow-lg hover:bg-blue-100 hover:-translate-y-1 transition-all duration-300">
+                                <i class="fab fa-facebook-f text-lg"></i>
+                            </a>
+                            <a href="https://www.instagram.com/ritzdigital2022?hvrq=MXAyd3Z5aHhqeDVxbw==" target="_blank" rel="noopener noreferrer" aria-label="Ritz Digital on Instagram"
+                               class="w-11 h-11 rounded-full bg-white text-blue-900 flex items-center justify-center shadow-lg hover:bg-blue-100 hover:-translate-y-1 transition-all duration-300">
+                                <i class="fab fa-instagram text-lg"></i>
+                            </a>
+                            <a href="https://www.behance.net/rajeev_graphic" target="_blank" rel="noopener noreferrer" aria-label="Rajeev Graphic on Behance"
+                               class="w-11 h-11 rounded-full bg-white text-blue-900 flex items-center justify-center shadow-lg hover:bg-blue-100 hover:-translate-y-1 transition-all duration-300">
+                                <i class="fab fa-behance text-lg"></i>
+                            </a>
+                            <a href="https://wa.me/917306861027" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+                               class="w-11 h-11 rounded-full bg-white text-blue-900 flex items-center justify-center shadow-lg hover:bg-blue-100 hover:-translate-y-1 transition-all duration-300">
+                                <i class="fab fa-whatsapp text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/25 rounded-xl px-4 py-2.5 flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-white text-blue-900 flex items-center justify-center text-sm font-bold">
+                                <i class="fas fa-globe"></i>
+                            </span>
+                            <div class="leading-tight">
+                                <span class="block text-[10px] uppercase tracking-wider text-blue-200">Global Agency</span>
+                                <span class="text-xs font-bold text-white">Worldwide Service</span>
+                            </div>
+                        </div>
+                        <div class="bg-white text-blue-900 rounded-xl px-4 py-2.5 shadow-md flex items-center gap-2.5">
+                            <i class="fas fa-award text-blue-700 text-lg"></i>
+                            <div class="leading-tight">
+                                <span class="block text-[10px] uppercase tracking-wider text-blue-600 font-semibold">Since 2022</span>
+                                <span class="text-xs font-extrabold">SEO &amp; Design</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-blue-200 mb-5">Menu</h4>
+                    <div class="grid grid-cols-2 gap-x-6 gap-y-3.5 text-sm font-medium text-blue-50">
+                        <a href="#services" class="hover:text-white hover:translate-x-1 transition-all inline-flex items-center gap-1.5">Services</a>
+                        <a href="#clients" class="hover:text-white hover:translate-x-1 transition-all inline-flex items-center gap-1.5">Our Clients</a>
+                        <a href="#portfolio" class="hover:text-white hover:translate-x-1 transition-all inline-flex items-center gap-1.5">Portfolio</a>
+                        <a href="#reviews" class="hover:text-white hover:translate-x-1 transition-all inline-flex items-center gap-1.5">Testimonials</a>
+                        <a href="#about" class="hover:text-white hover:translate-x-1 transition-all inline-flex items-center gap-1.5">About Us</a>
+                        <a href="https://www.behance.net/rajeev_graphic" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:translate-x-1 transition-all inline-flex items-center gap-1.5">Behance Work</a>
+                        <a href="https://wa.me/917306861027" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:translate-x-1 transition-all inline-flex items-center gap-1.5">Get Free Audit</a>
+                        <a href="#contact" class="hover:text-white hover:translate-x-1 transition-all inline-flex items-center gap-1.5">Contact</a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-4 space-y-5">
+                    <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-blue-200">Contact Us</h4>
+
+                    <div class="space-y-3.5">
+                        <a href="mailto:ritzdigitalpta@gmail.com" class="group flex items-center gap-3.5 text-blue-50 hover:text-white transition">
+                            <span class="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-blue-900 transition-colors shrink-0">
+                                <i class="fas fa-envelope text-sm"></i>
+                            </span>
+                            <span class="text-sm sm:text-[15px] font-medium break-all">ritzdigitalpta@gmail.com</span>
+                        </a>
+
+                        <a href="tel:+917306861027" class="group flex items-center gap-3.5 text-blue-50 hover:text-white transition">
+                            <span class="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-blue-900 transition-colors shrink-0">
+                                <i class="fas fa-phone-alt text-sm"></i>
+                            </span>
+                            <span class="text-sm sm:text-[15px] font-medium">+91 73068 61027 <span class="text-xs text-blue-200 ml-1">(Call / WhatsApp)</span></span>
+                        </a>
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="schedule.html"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white text-blue-900 hover:bg-blue-50 font-bold text-sm px-7 py-3.5 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300">
+                            <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center">
+                                <i class="far fa-calendar-check"></i>
+                            </span>
+                            <span>Schedule a Meeting</span>
+                        </a>
+                        <p class="text-xs text-blue-200 mt-2.5 pl-1">Book a quick 30 minute strategy call</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-100/90 text-center sm:text-left">
+                <p>
+                    &copy; Copyright 2026 | <span class="font-semibold text-white">Ritz Digital</span> | All Rights Reserved
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="#services" class="hover:text-white transition">Services</a>
+                    <span class="text-blue-300/50">|</span>
+                    <a href="#portfolio" class="hover:text-white transition">Portfolio</a>
+                    <span class="text-blue-300/50">|</span>
+                    <a href="mailto:ritzdigitalpta@gmail.com" class="hover:text-white transition">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Idukki Gold 3-Image Gallery Modal -->
+    <div
+        id="idukkiModal"
+        class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 p-4"
+        onclick="if (event.target === this) closeIdukkiModal();"
+    >
+        <div class="relative bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-2xl font-bold text-gray-900">Idukki Gold — Branding &amp; Packaging</h3>
+                <button
+                    type="button"
+                    onclick="closeIdukkiModal()"
+                    class="text-gray-500 hover:text-gray-900 text-3xl leading-none"
+                    aria-label="Close modal"
+                >&times;</button>
+            </div>
+
+            <p class="text-sm text-gray-500 mb-4">Click any image to view full screen.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="overflow-hidden rounded-xl bg-gray-100 cursor-pointer group" onclick="openFullImage('idukki1.jpeg')">
+                    <img src="idukki1.jpeg" alt="Idukki Gold Work 1" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300">
+                </div>
+                <div class="overflow-hidden rounded-xl bg-gray-100 cursor-pointer group" onclick="openFullImage('idukki2.jpeg')">
+                    <img src="idukki2.jpeg" alt="Idukki Gold Work 2" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300">
+                </div>
+                <div class="overflow-hidden rounded-xl bg-gray-100 cursor-pointer group" onclick="openFullImage('idukki3.jpeg')">
+                    <img src="idukki3.jpeg" alt="Idukki Gold Work 3" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Image Lightbox -->
+    <div
+        id="fullImageModal"
+        class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-black/95 p-4"
+        onclick="closeFullImage()"
+    >
+        <button
+            type="button"
+            onclick="closeFullImage()"
+            class="absolute top-5 right-6 text-white text-4xl leading-none"
+            aria-label="Close full image"
+        >&times;</button>
+        <img id="fullImagePreview" src="" alt="Full screen preview" class="max-h-[90vh] max-w-[95vw] object-contain rounded-lg">
+    </div>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        const clientDetailsByLogo = {
+            'logo1.jpeg': {
+                title: 'Red Otter Plumbing',
+                desc: 'Rits Digital built a bold, trustworthy, and memorable mascot-led brand identity for Red Otter Plumbing, complemented by clear service icons and mobile-first contact layouts. In SEO, we prioritized high-intent local plumbing and emergency repair keywords along with strong review and location signals for immediate local discoverability.'
+            },
+            'logo2.jpeg': {
+                title: 'Oscar Curtains',
+                desc: "Rits Digital refreshed Oscar Curtains' digital showcase with elegant drapery-themed branding, visual gallery layouts, and clear showroom presentation. Our SEO strategy focused on interior design and room-specific search terms, visual search optimization, and local directory signals to attract customers looking for window treatments."
+            },
+            'logo3.jpeg': {
+                title: 'STJ Construction',
+                desc: 'For STJ Construction, Rits Digital created a sophisticated gold-and-black monogram identity and sleek project portfolio layouts that reflect architectural excellence. Our SEO efforts included optimizing project showcase pages, refining service-area targeting, and strengthening on-page authority for construction-related searches.'
+            },
+            'logo4.jpeg': {
+                title: 'MotoVolt',
+                desc: 'Rits Digital energized MotoVolt with a dynamic, high-contrast brand identity and bold promotional designs aligned with its "Go More" spirit. We supported their digital growth through technical SEO, comparison-friendly product pages, and fast-loading launch templates tailored for electric mobility and automotive audiences.'
+            },
+            'logo5.jpeg': {
+                title: 'Idukki Gold',
+                desc: 'For Idukki Gold, Rits Digital designed rich, coffee-themed promotional visuals, social media creatives, and dedicated seasonal campaign banners. We strengthened their search visibility through specialty-coffee keyword optimization, structured product snippets, and engaging landing pages that connect coffee lovers directly with new blends and offers.'
+            },
+            'logo6.jpeg': {
+                title: 'ASR Building Supplies',
+                desc: "Rits Digital elevated ASR Building Supplies' online presence by crafting a clean, nature-inspired brand identity and designing structured, user-friendly product catalogs. On the SEO front, we implemented local keyword targeting, Google Business Profile optimization, and well-organized category pages so contractors and homeowners can easily find the building materials they need."
+            },
+            'logo7.jpeg': {
+                title: 'Anglo',
+                desc: 'For Anglo, Rits Digital developed a crisp marine-themed visual identity paired with intuitive web layouts and clear service-focused design. Our SEO contribution centered on technical site optimization, clean URL structures, and intent-driven landing pages that help the brand stand out in organic search results.'
+            },
+            'logo8.jpeg': {
+                title: 'Volta',
+                desc: 'Rits Digital gave Volta a sleek, modern commerce identity designed for fast and effortless product browsing across mobile and desktop devices. Alongside responsive UI design, we optimized category indexing, page load speeds, and product metadata to improve search engine visibility and user navigation.'
+            },
+            'logo9.jpeg': {
+                title: 'Alnaji Soap',
+                desc: 'Rits Digital supported Alnaji Soap with fresh packaging design aesthetics and visually engaging product presentation that highlights its natural appeal. Through ingredient-focused SEO content, image alt-text optimization, and mobile-friendly storefront pages, we helped shoppers discover the brand organically online.'
+            }
+        };
+
+        let clientModalOpenTimer = null;
+        let isClientModalOpen = false;
+
+        const workSwiper = new Swiper(".workSwiper", {
+            slidesPerView: 1.25,
+            centeredSlides: true,
+            spaceBetween: 20,
+            loop: true,
+            speed: 550,
+            grabCursor: true,
+            simulateTouch: true,
+            touchStartPreventDefault: false,
+            autoplay: {
+                delay: 1500,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: false,
+            },
+            mousewheel: {
+                forceToAxis: true,
+                sensitivity: 1,
+                releaseOnEdges: true,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2.5,
+                    spaceBetween: 32,
+                },
+            },
+        });
+
+        const clientsSwiper = new Swiper(".clients-swiper", {
+            effect: "coverflow",
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: "auto",
+            loop: true,
+            loopAdditionalSlides: 2,
+            watchSlidesProgress: true,
+            speed: 750,
+            nested: true,
+            resistanceRatio: 0.85,
+            simulateTouch: true,
+            touchStartPreventDefault: false,
+            mousewheel: {
+                forceToAxis: true,
+                sensitivity: 1,
+                releaseOnEdges: true,
+            },
+            autoplay: {
+                delay: 1000,
+                reverseDirection: true,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: false,
+            },
+            coverflowEffect: {
+                rotate: 18,
+                stretch: 8,
+                depth: 150,
+                modifier: 1.05,
+                slideShadows: false,
+            },
+            navigation: {
+                nextEl: "#clientsNextBtn",
+                prevEl: "#clientsPrevBtn",
+            },
+            pagination: {
+                el: ".clients-pagination",
+                clickable: true,
+            },
+        });
+
+        function resumeClientsAutoplay() {
+            if (!clientsSwiper || !clientsSwiper.autoplay) return;
+            clientsSwiper.params.autoplay.disableOnInteraction = false;
+            clientsSwiper.autoplay.running = false;
+            clientsSwiper.autoplay.start();
+        }
+
+        function openClientModal(title, imgSrc, desc) {
+            const modal = document.getElementById('clientModal');
+            const data = clientDetailsByLogo[imgSrc];
+
+            document.getElementById('clientModalTitle').textContent = data ? data.title : title;
+            const img = document.getElementById('clientModalImg');
+            img.src = imgSrc;
+            img.alt = data ? data.title : title;
+            document.getElementById('clientModalDesc').textContent = data ? data.desc : desc;
+
+            isClientModalOpen = true;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeClientModal() {
+            clearTimeout(clientModalOpenTimer);
+            const modal = document.getElementById('clientModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            isClientModalOpen = false;
+            resumeClientsAutoplay();
+        }
+
+        let clientSlideSwipeMoved = false;
+
+        clientsSwiper.on("touchStart", () => {
+            clientSlideSwipeMoved = false;
+            if (clientsSwiper.autoplay) clientsSwiper.autoplay.stop();
+        });
+        clientsSwiper.on("touchMove", () => {
+            clientSlideSwipeMoved = true;
+        });
+        clientsSwiper.on("touchEnd", () => {
+            if (!isClientModalOpen && clientsSwiper.autoplay) {
+                clientsSwiper.autoplay.start();
+            }
+        });
+
+        document.querySelectorAll(".clients-swiper .swiper-slide").forEach((slide) => {
+            slide.addEventListener("click", () => {
+                if (clientSlideSwipeMoved) return;
+
+                const title = slide.getAttribute("data-client-title") || "";
+                const logo = slide.getAttribute("data-client-logo") || "";
+                if (!logo) return;
+
+                clearTimeout(clientModalOpenTimer);
+                if (clientsSwiper.autoplay) clientsSwiper.autoplay.stop();
+
+                if (slide.classList.contains("swiper-slide-active")) {
+                    openClientModal(title, logo, "");
+                    return;
+                }
+
+                const realIdx = Number(slide.getAttribute("data-swiper-slide-index"));
+
+                if (!Number.isNaN(realIdx)) {
+                    clientsSwiper.slideToLoop(realIdx, 600);
+                }
+
+                clientModalOpenTimer = setTimeout(() => {
+                    openClientModal(title, logo, "");
+                }, 640);
+            });
+        });
+
+        // Zero-Glitch 3D Coverflow Infinite Loop (Replaces Swiper loopFix for Reviews)
+        (function initSmooth3DReviews() {
+            const container = document.querySelector(".reviews-swiper");
+            if (!container) return;
+            const track = container.querySelector(".swiper-wrapper");
+            const pagination = container.querySelector(".reviews-pagination");
+            if (pagination) pagination.style.display = "none";
+
+            const cards = Array.from(track.children);
+            const total = cards.length;
+            if (total === 0) return;
+
+            track.style.position = "relative";
+            track.style.height = "460px";
+            track.style.perspective = "1200px";
+            track.style.transformStyle = "preserve-3d";
+            track.style.display = "flex";
+            track.style.justifyContent = "center";
+            track.style.alignItems = "center";
+
+            cards.forEach((card) => {
+                card.style.position = "absolute";
+                card.style.transition = "none";
+                card.style.willChange = "transform, opacity";
+            });
+
+            let progress = 0;
+            const speed = 0.0045;
+
+            function animate() {
+                progress = (progress + speed) % total;
+
+                const cardWidth = window.innerWidth >= 640 ? 410 : 300;
+                const spacing = cardWidth * 0.78;
+
+                cards.forEach((card, i) => {
+                    let offset = i - progress;
+                    if (offset > total / 2) offset -= total;
+                    if (offset < -total / 2) offset += total;
+
+                    const absOffset = Math.abs(offset);
+
+                    const translateX = offset * spacing;
+                    const translateZ = -absOffset * 160;
+                    const rotateY = Math.max(-35, Math.min(35, -offset * 22));
+                    const scale = Math.max(0.7, 1 - absOffset * 0.12);
+                    const zIndex = Math.round(100 - absOffset * 10);
+
+                    card.style.transform = `translate3d(${translateX}px, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+                    card.style.zIndex = zIndex;
+
+                    if (absOffset < 0.45) {
+                        card.classList.add("swiper-slide-active");
+                    } else {
+                        card.classList.remove("swiper-slide-active");
+                    }
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate);
+        })();
+
+        (function initWhatsappMapForm() {
+            const form = document.getElementById("whatsappMapForm");
+            const codeSelect = document.getElementById("waCountryCode");
+            const phoneInput = document.getElementById("waPhone");
+            const phoneWrap = document.getElementById("waPhoneWrap");
+            const phoneError = document.getElementById("waPhoneError");
+            if (!form || !codeSelect || !phoneInput || !phoneWrap || !phoneError) return;
+
+            function getRule() {
+                const opt = codeSelect.options[codeSelect.selectedIndex];
+                return {
+                    code: codeSelect.value,
+                    country: opt?.dataset.country || "",
+                    min: Number(opt?.dataset.min || 7),
+                    max: Number(opt?.dataset.max || 15)
+                };
+            }
+
+            function validatePhone(showEmptyError) {
+                const digits = phoneInput.value.replace(/\D/g, "");
+                const rule = getRule();
+
+                if (!digits.length) {
+                    if (showEmptyError) {
+                        phoneWrap.classList.remove("border-slate-200");
+                        phoneWrap.classList.add("border-red-500", "ring-2", "ring-red-500/20");
+                        phoneError.textContent = "Please give a valid number";
+                        phoneError.classList.remove("hidden");
+                        return false;
+                    }
+                    phoneWrap.classList.remove("border-red-500", "ring-2", "ring-red-500/20");
+                    phoneWrap.classList.add("border-slate-200");
+                    phoneError.classList.add("hidden");
+                    return false;
+                }
+
+                const isValid = digits.length >= rule.min && digits.length <= rule.max;
+                if (!isValid) {
+                    phoneWrap.classList.remove("border-slate-200");
+                    phoneWrap.classList.add("border-red-500", "ring-2", "ring-red-500/20");
+                    phoneError.textContent = `Please give a valid number (${rule.country}: ${rule.min === rule.max ? rule.min : rule.min + "-" + rule.max} digits)`;
+                    phoneError.classList.remove("hidden");
+                    return false;
+                }
+
+                phoneWrap.classList.remove("border-red-500", "ring-2", "ring-red-500/20");
+                phoneWrap.classList.add("border-slate-200");
+                phoneError.classList.add("hidden");
+                return true;
+            }
+
+            phoneInput.addEventListener("input", () => {
+                phoneInput.value = phoneInput.value.replace(/[^\d\s-]/g, "");
+                validatePhone(false);
+            });
+
+            codeSelect.addEventListener("change", () => {
+                const rule = getRule();
+                phoneInput.placeholder = rule.min === rule.max ? `${rule.min}-digit number` : `${rule.min}-${rule.max} digits`;
+                validatePhone(false);
+            });
+
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                const nameInput = document.getElementById("waName");
+                const msgInput = document.getElementById("waMessage");
+                const name = nameInput.value.trim();
+                const msg = msgInput.value.trim();
+                const digits = phoneInput.value.replace(/\D/g, "");
+                const rule = getRule();
+
+                const phoneOk = validatePhone(true);
+                if (!name || !msg || !phoneOk) {
+                    if (!phoneOk) phoneInput.focus();
+                    return;
+                }
+
+                const text = `Name: ${name}\nPhone: ${rule.code} ${digits} (${rule.country})\nMessage: ${msg}`;
+                const url = `https://wa.me/917306861027?text=${encodeURIComponent(text)}`;
+                window.open(url, "_blank", "noopener,noreferrer");
+            });
+        })();
+
+        const servicesData = {
+            seo: {
+                title: "Search Engine Optimization",
+                icon: "fas fa-search",
+                tagline: "Global Search Authority Without Inflated Ad Spend",
+                pill: "Global Markets • Canada Ready",
+                overview: "Ritz Digital turns organic search into a predictable growth channel for international brands—proven across markets including Canada. We combine technical site architecture, multi-region and high-intent keyword mapping, Google Business Profile authority, and conversion-ready content so buyers find you at the exact moment of demand.",
+                efficiency: "Instead of locking budgets into recurring paid clicks that stop the moment spending pauses, our compounding on-page, schema, and authority workflows lower customer acquisition cost across global markets while keeping reporting transparent and tied to real inquiries."
+            },
+            webDesign: {
+                title: "Website Designing",
+                icon: "fas fa-laptop-code",
+                tagline: "Conversion-Engineered Interfaces Built for Speed and Trust",
+                pill: "Global UX • High-Velocity Builds",
+                overview: "Ritz Digital crafts responsive, modern web experiences tailored for global audiences—balancing visual restraint with clear user journeys. Every layout is structured around mobile ergonomics, fast Core Web Vitals, intuitive service hierarchy, and frictionless inquiry triggers.",
+                efficiency: "By designing modular, SEO-ready components from day one, we eliminate expensive post-launch rebuilds and cross-timezone handoff delays—delivering agency-grade polish at a lean, predictable investment."
+            },
+            graphicDesign: {
+                title: "Graphics Designing",
+                icon: "fas fa-palette",
+                tagline: "Editorial Precision That Separates Brands from Templates",
+                pill: "Global Brand Systems • Zero Templates",
+                overview: "Where generic studios recycle stock layouts, Ritz Digital builds distinctive visual systems—custom typography pairing, disciplined color hierarchy, campaign key visuals, and product mockups calibrated for international buyer expectations.",
+                efficiency: "Cohesive design guidelines mean every social post, ad creative, and presentation reinforces equity across regions instead of starting from scratch, stretching creative retainers further with faster turnaround."
+            },
+            socialMedia: {
+                title: "Social Media Management",
+                icon: "fas fa-share-alt",
+                tagline: "Consistent Narratives That Compound Reach and Retention",
+                pill: "Multi-Region Social • Lead Focused",
+                overview: "Ritz Digital replaces random posting with structured content pillars, platform-native pacing, audience-specific hooks, and performance feedback loops across Instagram, LinkedIn, and global channels.",
+                efficiency: "Unified planning, batch production, and clear CTA mapping reduce wasted ad boost spend and turn passive followers into qualified conversations without forcing your team to juggle multiple regional vendors."
+            },
+            reelsVideo: {
+                title: "Reel and Video Creation",
+                icon: "fas fa-video",
+                tagline: "Short-Form Storytelling Engineered for Retention",
+                pill: "Retention-First Edits • Multi-Format",
+                overview: "Ritz Digital produces crisp reels, launch edits, and brand stories focused on the first three seconds of attention, clear pacing, and readable captions—built to communicate value globally without sacrificing brand credibility.",
+                efficiency: "Shoot-once, adapt-smart workflows generate multi-format cutdowns for reels, ads, and landing pages from a single production cycle, maximizing ROI per shoot."
+            },
+            brandingPrinting: {
+                title: "Branding and Printing",
+                icon: "fas fa-print",
+                tagline: "Tactile Brand Continuity from Screen to Shelf",
+                pill: "Global & Canadian Print Standards",
+                overview: "Ritz Digital bridges digital identity and physical touchpoints for clients worldwide—including North American and Canadian operations—with cohesive logos, brand books, brochures, business cards, packaging, and press-ready collateral calibrated for real-world print tolerances.",
+                efficiency: "Pre-flighted color profiles, bleed accuracy, and unified vendor specs prevent costly re-prints, misalignments, and press delays—protecting both margins and reputation."
+            }
+        };
+
+        function openServiceModal(key) {
+            const data = servicesData[key];
+            if (!data) return;
+
+            document.getElementById("serviceModalTitle").textContent = data.title;
+            document.getElementById("serviceModalTagline").textContent = data.tagline;
+            document.getElementById("serviceModalPill").textContent = data.pill;
+            document.getElementById("serviceModalOverview").textContent = data.overview;
+            document.getElementById("serviceModalEfficiency").textContent = data.efficiency;
+            document.getElementById("serviceModalIcon").className = data.icon;
+
+            const modal = document.getElementById("serviceModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeServiceModal() {
+            const modal = document.getElementById("serviceModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        const portfolioCaseStudies = {
+            healthcare: {
+                title: "Healthcare Project",
+                img: "hospital.jpeg",
+                desc: "Ritz Digital elevated this Healthcare Project with a calm, patient-first digital interface and clear service architecture. Through local medical SEO, structured specialty pages, fast mobile performance, and trust-focused content optimization, Ritz Digital helped patients find care faster—driving stronger appointment inquiries and sustained clinic growth."
+            },
+            oscar: {
+                title: "Oscar Curtains",
+                img: "oscar.jpeg",
+                desc: "Ritz Digital transformed Oscar Curtains' digital presence with refined drapery branding, showroom-ready galleries, and intuitive browsing. By pairing interior-focused SEO keywords, visual search optimization, and local directory signals with standout design, Ritz Digital helped turn organic discovery into higher consultation bookings and steady business expansion."
+            }
+        };
+
+        function openPortfolioModal(key) {
+            const item = portfolioCaseStudies[key];
+            if (!item) return;
+
+            document.getElementById("portfolioModalTitle").textContent = item.title;
+            const img = document.getElementById("portfolioModalImg");
+            img.src = item.img;
+            img.alt = item.title;
+            document.getElementById("portfolioModalDesc").textContent = item.desc;
+
+            const modal = document.getElementById("portfolioModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closePortfolioModal() {
+            const modal = document.getElementById("portfolioModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function openIdukkiModal() {
+            document.getElementById("idukkiModal").classList.remove("hidden");
+        }
+
+        function closeIdukkiModal() {
+            document.getElementById("idukkiModal").classList.add("hidden");
+        }
+
+        function openFullImage(src) {
+            const img = document.getElementById("fullImagePreview");
+            img.src = src;
+            document.getElementById("fullImageModal").classList.remove("hidden");
+        }
+
+        function closeFullImage() {
+            document.getElementById("fullImageModal").classList.add("hidden");
+            document.getElementById("fullImagePreview").src = "";
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeClientModal();
+                closePortfolioModal();
+                closeServiceModal();
+                closeIdukkiModal();
+                closeFullImage();
+            }
+        });
+    </script>
+    <script src="ritzy.js" defer></script>
+
+</body>
+</html>

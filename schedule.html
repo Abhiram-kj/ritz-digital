@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a 1-on-1 Meeting | Ritz Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 45%, #ffffff 100%);
+            color: #0f172a;
+        }
+        .time-slot.selected {
+            background: linear-gradient(135deg, #1e3a8a, #1d4ed8) !important;
+            color: #ffffff !important;
+            border-color: #1d4ed8 !important;
+            font-weight: 700;
+            box-shadow: 0 10px 20px -8px rgba(29, 78, 216, 0.55);
+        }
+        .day-cell.selected {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb) !important;
+            color: #ffffff !important;
+            font-weight: 700;
+            box-shadow: 0 8px 18px -6px rgba(30, 58, 138, 0.6);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Navbar -->
+    <nav class="bg-white/90 backdrop-blur-md border-b border-blue-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center gap-4">
+                <a href="index.html" class="flex items-center gap-3 shrink-0">
+                    <img src="Ritz.jpeg" alt="Ritz Digital Logo" class="h-14 sm:h-16 w-auto rounded-lg">
+                </a>
+
+                <div class="hidden md:flex space-x-8 items-center font-medium text-slate-700">
+                    <a href="index.html#services" class="hover:text-blue-700 transition">Services</a>
+                    <a href="index.html#portfolio" class="hover:text-blue-700 transition">Portfolio</a>
+                    <a href="index.html#about" class="hover:text-blue-700 transition">About</a>
+                    <a href="index.html#contact" class="hover:text-blue-700 transition">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-3 shrink-0">
+                    <span class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-900 to-blue-700 text-white text-xs font-bold shadow">
+                        <i class="far fa-calendar-check"></i> Schedule a Meeting
+                    </span>
+                    <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-blue-200 bg-white text-blue-800 hover:bg-blue-50 text-xs sm:text-sm font-semibold transition">
+                        <i class="fas fa-arrow-left"></i> Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Booking Section -->
+    <main class="flex-grow py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- Left Column: Strategy Call Info & Calendar -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-8 shadow-xl border border-blue-100 space-y-7">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold tracking-wide">
+                        <i class="far fa-calendar-alt"></i> 30-MIN STRATEGY CALL
+                    </div>
+
+                    <div>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                            Book a 1-on-1 Meeting
+                        </h1>
+                        <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                            Discuss your SEO, Web Development, and Digital Marketing goals with our team.
+                        </p>
+                    </div>
+
+                    <!-- Direct Mail Routing Banner -->
+                    <a href="mailto:ritzdigitalpt@gmail.com" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white rounded-2xl p-4 flex items-center justify-between gap-4 shadow-lg hover:opacity-95 transition">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                                <i class="fas fa-envelope-open-text"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="block text-[11px] uppercase tracking-wider text-blue-200 font-semibold">Requests are routed directly to:</span>
+                                <span id="targetEmail" class="text-sm font-bold text-white break-all">ritzdigitalpt@gmail.com</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-circle-check text-blue-200 shrink-0"></i>
+                    </a>
+
+                    <!-- Strategist Card -->
+                    <div class="flex items-center justify-between gap-4 p-4 rounded-2xl border border-blue-100 bg-blue-50/40">
+                        <div class="flex items-center gap-3.5">
+                            <img src="ceo.jpeg" alt="Rajeev Rajan" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm">
+                            <div>
+                                <h3 class="font-bold text-slate-900">Rajeev Rajan</h3>
+                                <p class="text-xs text-slate-600">Founder & Lead Strategist, Ritz Digital</p>
+                            </div>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 shrink-0">
+                            <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span> Available
+                        </span>
+                    </div>
+
+                    <!-- Interactive Calendar -->
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 id="calendarMonthLabel" class="text-sm font-bold uppercase tracking-wider text-blue-950">December 2026</h3>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="changeMonth(-1)" class="w-8 h-8 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-900 flex items-center justify-center transition cursor-pointer" aria-label="Previous month">
+                                    <i class="fas fa-chevron-left text-xs"></i>
+                                </button>
+                                <button type="button" onclick="changeMonth(1)" class="w-8 h-8 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-900 flex items-center justify-center transition cursor-pointer" aria-label="Next month">
+                                    <i class="fas fa-chevron-right text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-slate-400 mb-2">
+                            <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+                        </div>
+                        <div id="calendarGrid" class="grid grid-cols-7 gap-1.5 text-center text-sm font-medium"></div>
+                    </div>
+
+                    <!-- Timezone & Time Slots -->
+                    <div class="pt-4 border-t border-slate-100 space-y-4">
+                        <div>
+                            <label for="timezoneSelect" class="block text-xs uppercase tracking-wider text-slate-500 font-bold mb-1.5">Timezone</label>
+                            <select id="timezoneSelect" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                                <option value="Asia/Kolkata (IST)" selected>Asia/Kolkata (IST)</option>
+                                <option value="America/Toronto (EST)">America/Toronto (EST)</option>
+                                <option value="UTC">UTC (Universal Time)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-slate-500 font-bold mb-2">Available Time Slots</label>
+                            <div id="timeSlots" class="grid grid-cols-2 gap-3">
+                                <button type="button" class="time-slot bg-slate-50 hover:bg-blue-50 hover:text-blue-800 border border-slate-200 rounded-xl py-3 text-sm font-medium transition cursor-pointer" onclick="selectTimeSlot('10:00 AM')">10:00 AM</button>
+                                <button type="button" class="time-slot bg-slate-50 hover:bg-blue-50 hover:text-blue-800 border border-slate-200 rounded-xl py-3 text-sm font-medium transition cursor-pointer" onclick="selectTimeSlot('11:30 AM')">11:30 AM</button>
+                                <button type="button" class="time-slot selected bg-slate-50 hover:bg-blue-50 hover:text-blue-800 border border-slate-200 rounded-xl py-3 text-sm font-medium transition cursor-pointer" onclick="selectTimeSlot('02:00 PM')">02:00 PM</button>
+                                <button type="button" class="time-slot bg-slate-50 hover:bg-blue-50 hover:text-blue-800 border border-slate-200 rounded-xl py-3 text-sm font-medium transition cursor-pointer" onclick="selectTimeSlot('05:00 PM')">05:00 PM</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Meeting Details -->
+                    <div class="pt-4 border-t border-slate-100 space-y-2.5">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Meeting Details</h4>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-blue-700 text-xs"></i> 30-min Video Call (Google Meet / Zoom)</li>
+                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-blue-700 text-xs"></i> Free SEO & Website Consultation</li>
+                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-blue-700 text-xs"></i> Customized Growth Strategy</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Column: Project Details Form -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 shadow-xl border border-blue-100">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        Share Your Project Details
+                    </h2>
+                    <p class="text-slate-500 mt-1 text-sm">
+                        Fill in the details below to schedule your strategy session.
+                    </p>
+
+                    <form id="bookingForm" onsubmit="handleFormSubmission(event)" class="mt-8 space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="fullName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Full Name</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400"><i class="fas fa-user"></i></span>
+                                    <input type="text" id="fullName" required placeholder="Enter your full name"
+                                           class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-blue-600 focus:outline-none transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Business Email</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400"><i class="fas fa-envelope"></i></span>
+                                    <input type="email" id="email" required placeholder="Enter your work email"
+                                           class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-blue-600 focus:outline-none transition">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Phone Number</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400"><i class="fas fa-phone"></i></span>
+                                    <input type="tel" id="phone" value="+91 " required placeholder="+91 73068 61027"
+                                           class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-blue-600 focus:outline-none transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="company" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Company Name / Website URL</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400"><i class="fas fa-globe"></i></span>
+                                    <input type="text" id="company" placeholder="e.g., yourcompany.com"
+                                           class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-blue-600 focus:outline-none transition">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Select Services Needed -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">Select Services Needed</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-blue-50/60 hover:border-blue-200 transition">
+                                    <input type="checkbox" name="services" value="SEO & Traffic Growth" class="rounded border-slate-300 text-blue-700 focus:ring-blue-600">
+                                    <span class="text-xs font-semibold text-slate-700">SEO & Traffic Growth</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-blue-50/60 hover:border-blue-200 transition">
+                                    <input type="checkbox" name="services" value="Web Development" class="rounded border-slate-300 text-blue-700 focus:ring-blue-600">
+                                    <span class="text-xs font-semibold text-slate-700">Web Development</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-blue-50/60 hover:border-blue-200 transition">
+                                    <input type="checkbox" name="services" value="Brand Strategy" class="rounded border-slate-300 text-blue-700 focus:ring-blue-600">
+                                    <span class="text-xs font-semibold text-slate-700">Brand Strategy</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-blue-50/60 hover:border-blue-200 transition">
+                                    <input type="checkbox" name="services" value="Social Media Marketing" class="rounded border-slate-300 text-blue-700 focus:ring-blue-600">
+                                    <span class="text-xs font-semibold text-slate-700">Social Media Marketing</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-blue-50/60 hover:border-blue-200 transition">
+                                    <input type="checkbox" name="services" value="PPC / Paid Ads" class="rounded border-slate-300 text-blue-700 focus:ring-blue-600">
+                                    <span class="text-xs font-semibold text-slate-700">PPC / Paid Ads</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="goals" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Briefly describe your goals / project</label>
+                            <textarea id="goals" rows="4" placeholder="Tell us what you would like to achieve during our meeting..."
+                                      class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-blue-600 focus:outline-none transition"></textarea>
+                        </div>
+
+                        <!-- Preferred Platform -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">Preferred Platform</label>
+                            <div class="flex items-center gap-6 text-sm font-medium text-slate-800">
+                                <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                                    <input type="radio" name="platform" value="Google Meet" checked class="text-blue-700 focus:ring-blue-600">
+                                    <span>Google Meet</span>
+                                </label>
+                                <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                                    <input type="radio" name="platform" value="Zoom" class="text-blue-700 focus:ring-blue-600">
+                                    <span>Zoom</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="pt-3">
+                            <button type="submit"
+                                    class="w-full bg-gradient-to-r from-blue-900 via-blue-800 to-blue-700 hover:opacity-95 text-white font-bold py-4 px-6 rounded-2xl shadow-xl transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer active:scale-[0.99]">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Confirm & Schedule Meeting</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <p id="formStatus" class="text-center text-xs text-slate-500 mt-3">
+                                A meeting confirmation and invite will be sent to your email. Meeting request is routed to ritzdigitalpt@gmail.com.
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Blue & White Footer Matching Main Site -->
+    <footer class="bg-gradient-to-r from-blue-900 via-blue-800 to-blue-700 text-white py-10 border-t border-white/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+                <h3 class="text-xl font-extrabold">Ritz Digital</h3>
+                <p class="text-sm text-blue-100/90 mt-1">
+                    <a href="mailto:ritzdigitalpt@gmail.com" class="hover:underline">ritzdigitalpt@gmail.com</a> &bull;
+                    <a href="tel:+917306861027" class="hover:underline">+91 73068 61027</a>
+                </p>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="https://www.facebook.com/share/1e4HLrTKUR/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+                   class="w-10 h-10 rounded-full bg-white text-blue-900 flex items-center justify-center hover:bg-blue-100 transition">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/ritzdigital2022?hvrq=MXAyd3Z5aHhqeDVxbw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                   class="w-10 h-10 rounded-full bg-white text-blue-900 flex items-center justify-center hover:bg-blue-100 transition">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.behance.net/rajeev_graphic" target="_blank" rel="noopener noreferrer" aria-label="Behance"
+                   class="w-10 h-10 rounded-full bg-white text-blue-900 flex items-center justify-center hover:bg-blue-100 transition">
+                    <i class="fab fa-behance"></i>
+                </a>
+                <a href="https://wa.me/917306861027" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                   class="w-10 h-10 rounded-full bg-white text-blue-900 flex items-center justify-center hover:bg-blue-100 transition">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const TARGET_EMAIL = 'ritzdigitalpt@gmail.com';
+        const FORMSPREE_ENDPOINT = ''; // Optional: paste 'https://formspree.io/f/YOUR_ID' for direct submit
+
+        let currentYear = 2026;
+        let currentMonth = 11; // December (0-indexed)
+        let selectedDay = 21;
+        let selectedTime = '02:00 PM';
+
+        const monthNames = [
+            'January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'
+        ];
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            const label = document.getElementById('calendarMonthLabel');
+            label.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+            grid.innerHTML = '';
+
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const offset = firstDay === 0 ? 6 : firstDay - 1;
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+            for (let i = 0; i < offset; i++) {
+                grid.appendChild(document.createElement('span'));
+            }
+
+            if (selectedDay > daysInMonth) selectedDay = 1;
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = day;
+                btn.className = 'day-cell py-2 rounded-xl text-slate-700 hover:bg-blue-50 hover:text-blue-800 transition cursor-pointer';
+                if (day === selectedDay) btn.classList.add('selected');
+
+                btn.addEventListener('click', () => {
+                    selectedDay = day;
+                    document.querySelectorAll('.day-cell').forEach(el => el.classList.remove('selected'));
+                    btn.classList.add('selected');
+                });
+
+                grid.appendChild(btn);
+            }
+        }
+
+        function changeMonth(delta) {
+            currentMonth += delta;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear -= 1;
+            } else if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear += 1;
+            }
+            renderCalendar();
+        }
+
+        function selectTimeSlot(time) {
+            selectedTime = time;
+            document.querySelectorAll('.time-slot').forEach(btn => {
+                btn.classList.toggle('selected', btn.textContent.trim() === time);
+            });
+        }
+
+        async function handleFormSubmission(event) {
+            event.preventDefault();
+
+            const form = event.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const statusEl = document.getElementById('formStatus');
+            const originalHtml = submitBtn.innerHTML;
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const company = document.getElementById('company').value.trim() || 'N/A';
+            const goals = document.getElementById('goals').value.trim() || 'Not provided';
+            const platform = document.querySelector('input[name="platform"]:checked').value;
+            const timezone = document.getElementById('timezoneSelect').value;
+            const services = Array.from(document.querySelectorAll('input[name="services"]:checked')).map(cb => cb.value);
+            const servicesStr = services.length ? services.join(', ') : 'None selected';
+            const dateStr = `${monthNames[currentMonth]} ${selectedDay}, ${currentYear}`;
+
+            const messageText =
+                `Hello Rajeev Rajan,\n\n` +
+                `A new 1-on-1 strategy call has been requested:\n\n` +
+                `--- CLIENT DETAILS ---\n` +
+                `Full Name: ${fullName}\n` +
+                `Business Email: ${email}\n` +
+                `Phone Number: ${phone}\n` +
+                `Company / Website: ${company}\n\n` +
+                `--- MEETING PREFERENCES ---\n` +
+                `Date: ${dateStr}\n` +
+                `Time: ${selectedTime} (${timezone})\n` +
+                `Platform: ${platform}\n\n` +
+                `Services Requested: ${servicesStr}\n\n` +
+                `Goals / Notes:\n${goals}\n\n` +
+                `Best regards,\n${fullName}`;
+
+            if (FORMSPREE_ENDPOINT) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Sending Request...</span>';
+                try {
+                    const res = await fetch(FORMSPREE_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            _subject: `1-on-1 Meeting Request - ${fullName} - Ritz Digital`,
+                            fullName, email, phone, company,
+                            date: dateStr, time: selectedTime, timezone, platform,
+                            services: servicesStr, goals
+                        })
+                    });
+                    if (!res.ok) throw new Error('Submission failed');
+                    statusEl.textContent = `Meeting request sent to ${TARGET_EMAIL}.`;
+                    form.reset();
+                    return;
+                } catch (_) {
+                    statusEl.textContent = `Direct send failed; opening your email client for ${TARGET_EMAIL}.`;
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalHtml;
+                }
+            }
+
+            const subject = encodeURIComponent(`1-on-1 Meeting Request - ${fullName} - Ritz Digital`);
+            const body = encodeURIComponent(messageText);
+            window.location.href = `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
+        }
+
+        renderCalendar();
+    </script>
+</body>
+</html>
