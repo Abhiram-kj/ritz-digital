@@ -30,7 +30,7 @@ About Ritz Digital:
 - Portfolio & Clients: STJ Construction, ASR Building Supplies, Red Otter Plumbing, Oscar Curtains, Healthcare Project, Idukki Gold, MotoVolt, Anglo, Volta, and Alnaji Soap.
 - Booking a Call: Visitors can book a 30-minute strategy call at schedule.html or call +91 73068 61027.`;
 
-const MODEL = 'gemini-2.5-flash';
+const MODEL = 'gemini-3.8-flash';
 
 exports.handler = async function (event) {
     if (event.httpMethod !== 'POST') {
