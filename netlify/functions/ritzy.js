@@ -126,7 +126,7 @@ exports.handler = async function (event) {
                             generationConfig: {
                                 maxOutputTokens: MAX_OUTPUT_TOKENS,
                                 thinkingConfig: {
-                                    thinkingLevel: 'MINIMAL'
+                                    thinkingLevel: 'LOW'
                                 }
                             }
                         })
