@@ -9,7 +9,8 @@
 .ritzy-root {
     position: fixed;
     right: 20px;
-    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    /* Lifted slightly to stay clear of the Netlify watermark */
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px));
     z-index: 45;
     font-family: inherit;
     color: #0f172a;
@@ -22,8 +23,8 @@
 /* Launcher button */
 .ritzy-launcher {
     position: relative;
-    width: 60px;
-    height: 60px;
+    width: 64px;
+    height: 64px;
     border: 0;
     border-radius: 9999px;
     cursor: pointer;
@@ -37,6 +38,42 @@
         0 10px 30px -6px rgba(29, 78, 216, 0.55),
         0 0 28px 4px rgba(56, 189, 248, 0.35);
     transition: transform 0.2s ease;
+    overflow: visible;
+}
+
+/* Continuous blinking blue ambient glow behind the launcher */
+.ritzy-launcher::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border-radius: 9999px;
+    background: radial-gradient(
+        circle,
+        rgba(56, 189, 248, 0.72) 0%,
+        rgba(37, 99, 235, 0.42) 48%,
+        transparent 74%
+    );
+    filter: blur(14px);
+    pointer-events: none;
+    z-index: -1;
+    animation: ritzy-ambient-glow 2.4s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+.ritzy-root.is-open .ritzy-launcher::before {
+    animation: none;
+    opacity: 0.35;
+}
+
+@keyframes ritzy-ambient-glow {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(0.92);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.16);
+    }
 }
 
 .ritzy-launcher:hover {
@@ -55,12 +92,28 @@
 }
 
 .ritzy-launcher svg {
-    width: 28px;
-    height: 28px;
+    width: 38px;
+    height: 38px;
+}
+
+/* Waving robot arm animation (used by the robot SVG in ritzy.js) */
+.ritzy-robot-arm {
+    transform-origin: 72% 58%;
+    animation: ritzy-wave 1.9s ease-in-out infinite;
+}
+
+@keyframes ritzy-wave {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-28deg); }
+    40% { transform: rotate(14deg); }
+    60% { transform: rotate(-24deg); }
+    80% { transform: rotate(8deg); }
 }
 
 .ritzy-launcher .ritzy-icon-close {
     display: none;
+    width: 26px;
+    height: 26px;
 }
 
 .ritzy-root.is-open .ritzy-launcher .ritzy-icon-chat {
@@ -96,7 +149,7 @@
 .ritzy-teaser {
     position: absolute;
     right: 0;
-    bottom: 74px;
+    bottom: 78px;
     display: flex;
     align-items: flex-start;
     width: max-content;
@@ -141,9 +194,9 @@
 .ritzy-window {
     position: absolute;
     right: 0;
-    bottom: 76px;
+    bottom: 80px;
     width: min(380px, calc(100vw - 32px));
-    height: min(580px, calc(100vh - 120px));
+    height: min(560px, calc(100vh - 190px));
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -396,11 +449,14 @@
 @media (max-width: 480px) {
     .ritzy-root {
         right: 16px;
+        bottom: calc(76px + env(safe-area-inset-bottom, 0px));
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .ritzy-launcher::before,
     .ritzy-launcher::after,
+    .ritzy-robot-arm,
     .ritzy-window,
     .ritzy-typing span {
         animation: none;
