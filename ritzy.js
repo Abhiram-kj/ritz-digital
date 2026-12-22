@@ -57,7 +57,7 @@
     root.className = 'ritzy-root';
     root.innerHTML =
         '<div class="ritzy-teaser" hidden>' +
-            '<button type="button" class="ritzy-teaser-text">Questions about SEO or web design? Ask Ritzy.</button>' +
+            '<button type="button" class="ritzy-teaser-text">Hi, I&rsquo;m Ritzy! Need any help?</button>' +
             '<button type="button" class="ritzy-teaser-close" aria-label="Dismiss message">&times;</button>' +
         '</div>' +
         '<section class="ritzy-window" role="dialog" aria-label="Chat with Ritzy" hidden>' +
@@ -79,7 +79,20 @@
             '<p class="ritzy-note">Ritzy is an AI assistant. For quotes and project details, our team replies on WhatsApp.</p>' +
         '</section>' +
         '<button type="button" class="ritzy-launcher" aria-label="Chat with Ritzy" aria-expanded="false">' +
-            '<svg class="ritzy-icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.7 8.7 0 0 1-3.6-.8L3 21l1.9-5.2A8.3 8.3 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/></svg>' +
+            '<svg class="ritzy-icon-chat" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+                '<line x1="32" y1="6" x2="32" y2="14" stroke="#E0F2FE" stroke-width="3" stroke-linecap="round"/>' +
+                '<circle cx="32" cy="6" r="3.5" fill="#7DD3FC"/>' +
+                '<rect x="15" y="14" width="34" height="26" rx="10" fill="#FFFFFF"/>' +
+                '<circle cx="25" cy="27" r="3.4" fill="#1D4ED8"/>' +
+                '<circle cx="39" cy="27" r="3.4" fill="#1D4ED8"/>' +
+                '<path d="M26 34C28.5 36.5 35.5 36.5 38 34" stroke="#0284C7" stroke-width="2.6" stroke-linecap="round"/>' +
+                '<rect x="21" y="42" width="22" height="14" rx="6" fill="#EFF6FF"/>' +
+                '<g class="ritzy-robot-arm">' +
+                    '<path d="M43 46L55 35" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>' +
+                    '<circle cx="56.5" cy="33.5" r="3.5" fill="#BAE6FD"/>' +
+                '</g>' +
+                '<path d="M21 46L13 52" stroke="#DBEAFE" stroke-width="4.5" stroke-linecap="round"/>' +
+            '</svg>' +
             '<svg class="ritzy-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>' +
         '</button>';
 
